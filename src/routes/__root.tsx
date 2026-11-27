@@ -39,7 +39,7 @@ const AnimatedNavLink = ({
   onPointerEnter,
   setLinkRef,
 }: {
-  to: string;
+  to: "/" | "/blog" | "/talk" | "/project";
   children: React.ReactNode;
   isSelected: boolean;
   onPointerEnter: () => void;
@@ -53,6 +53,7 @@ const AnimatedNavLink = ({
       }`}
       onPointerEnter={onPointerEnter}
       to={to}
+      activeOptions={{ exact: true }}
     >
       {children}
     </Link>
@@ -60,11 +61,10 @@ const AnimatedNavLink = ({
 };
 
 const navLinks = [
+  { to: "/", label: "Home" },
   { to: "/blog", label: "Blog" },
   { to: "/talk", label: "Talk" },
   { to: "/project", label: "Project" },
-  { to: "/about", label: "About" },
-  { to: "/contact", label: "Contact" },
 ] as const;
 
 const getActiveNavPath = (pathname: string) =>
@@ -195,6 +195,7 @@ function Navigation({ pathname }: { pathname: string }) {
               <Link
                 key={to}
                 to={to}
+                activeOptions={{ exact: true }}
                 aria-current={activePath === to ? "page" : undefined}
                 className={`block rounded-xl px-4 py-3 transition duration-200 ${
                   activePath === to
@@ -294,18 +295,27 @@ function RootDocument({ children }: { children: ReactNode }) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const status = useRouterState({ select: (s) => s.status });
   const pathname = useRouterState({ select: (s) => s.location.pathname });
-
-  const scrollToTop = () => {
-    scrollRef.current?.scrollTo({ top: 0, behavior: "instant" });
-  };
+  const hash = useRouterState({ select: (s) => s.location.hash });
+  const hashScrollIntoView = useRouterState({
+    select: (s) => s.location.state.__hashScrollIntoViewOptions,
+  });
 
   useEffect(() => {
     if (status === "pending") NProgress.start();
     if (status === "idle") {
       NProgress.done();
-      scrollToTop();
+      const target = hash ? document.getElementById(hash) : null;
+      if (target) {
+        target.scrollIntoView(
+          hashScrollIntoView && typeof hashScrollIntoView === "object"
+            ? hashScrollIntoView
+            : { behavior: "instant", block: "start" },
+        );
+      } else {
+        scrollRef.current?.scrollTo({ top: 0, behavior: "instant" });
+      }
     }
-  }, [status]);
+  }, [status, hash, hashScrollIntoView]);
 
   return (
     <html lang="en">
@@ -335,6 +345,7 @@ function RootDocument({ children }: { children: ReactNode }) {
                   <Link
                     className="inline-flex items-center gap-2 rounded-full px-2 py-1 transition hover:text-sky-700"
                     to="/"
+                    activeOptions={{ exact: true, includeHash: true }}
                   >
                     <img
                       src="/favicon.svg"
@@ -350,8 +361,36 @@ function RootDocument({ children }: { children: ReactNode }) {
             <main className="relative z-10 flex-1">
               <div className="mx-auto w-full max-w-5xl px-5">{children}</div>
             </main>
-            <footer className="relative z-10 mx-auto mt-10 flex w-full max-w-5xl flex-wrap items-center justify-center gap-3 border-t border-slate-200/80 px-5 py-10 text-lg text-slate-600 md:text-xl lg:mt-16">
-              <FooterSocialLinks />
+            <footer className="relative z-10 mx-auto mt-10 flex w-full max-w-5xl flex-col items-center gap-6 border-t border-slate-200/80 px-5 py-10 lg:mt-16">
+              <nav
+                aria-label="Footer"
+                className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-semibold text-slate-600"
+              >
+                <Link
+                  className="transition hover:text-slate-950"
+                  to="/blog"
+                  activeOptions={{ exact: true }}
+                >
+                  Blog
+                </Link>
+                <Link
+                  className="transition hover:text-slate-950"
+                  to="/talk"
+                  activeOptions={{ exact: true }}
+                >
+                  Talk
+                </Link>
+                <Link
+                  className="transition hover:text-slate-950"
+                  to="/project"
+                  activeOptions={{ exact: true }}
+                >
+                  Project
+                </Link>
+              </nav>
+              <div className="flex flex-wrap items-center justify-center gap-3 text-lg text-slate-600 md:text-xl">
+                <FooterSocialLinks />
+              </div>
             </footer>
           </div>
         </PostHogProvider>
