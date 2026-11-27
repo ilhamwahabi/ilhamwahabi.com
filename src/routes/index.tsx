@@ -165,7 +165,7 @@ function AboutSection() {
               />
             </span>
           </span>
-          , one of the biggest online travel platform in Southeast Asia.
+          , a leading online travel platform in Southeast Asia.
         </p>
         <p>
           I'm graduated from{" "}
@@ -218,7 +218,7 @@ function AboutSection() {
           .
         </p>
         <p>
-          Furthermore, I'm skilled at crafting clean and intuitive UIs, have
+          I'm skilled at crafting clean and intuitive UIs, have
           experience in mentoring junior developers,{" "}
           <span className={textHighlightClass}>
             possess experiences in frontend performance optimization

@@ -361,7 +361,7 @@ function RootDocument({ children }: { children: ReactNode }) {
             <main className="relative z-10 flex-1">
               <div className="mx-auto w-full max-w-5xl px-5">{children}</div>
             </main>
-            <footer className="relative z-10 mx-auto mt-10 flex w-full max-w-5xl flex-col items-center gap-6 border-t border-slate-200/80 px-5 py-10 lg:mt-16">
+            <footer className="relative z-10 mx-auto mt-10 flex w-full max-w-5xl flex-col items-center gap-8 border-t border-slate-200/80 px-5 py-10 lg:mt-16">
               <nav
                 aria-label="Footer"
                 className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-semibold text-slate-600"
