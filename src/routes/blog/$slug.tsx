@@ -1,4 +1,5 @@
 import { createFileRoute, Link, notFound } from '@tanstack/react-router'
+import dayjs from 'dayjs'
 import type { ExtendedRecordMap } from 'notion-types'
 import { NotionRenderer } from 'react-notion-x'
 import { Code } from 'react-notion-x/build/third-party/code'
@@ -54,6 +55,14 @@ function BlogPost() {
         <h1 className="mx-auto mt-3 max-w-2xl text-center text-3xl font-semibold leading-tight tracking-tight text-slate-950 lg:text-5xl">
           {title}
         </h1>
+        {blog.date ? (
+          <time
+            dateTime={blog.date}
+            className="mt-4 block text-center text-sm text-slate-500"
+          >
+            {dayjs(blog.date).format('D MMMM YYYY')}
+          </time>
+        ) : null}
         <div className="mt-6">
           <BlogShareButtons url={shareUrl} title={title} variant="compact" />
         </div>

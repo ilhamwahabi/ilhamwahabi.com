@@ -1,5 +1,7 @@
+import { useState } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { usePostHog } from "@posthog/react";
+import { LuCheck, LuCopy } from "react-icons/lu";
 import { YEARS_OF_EXPERIENCE } from "#/const";
 import { featureFlags } from "#/lib/feature-flags";
 import { textHighlightClass, withTextHighlight } from "#/lib/highlight";
@@ -235,8 +237,32 @@ function AboutSection() {
   );
 }
 
+const CONTACT_EMAIL = "ilhamwahabi.sikumbang@gmail.com";
+
 function ContactSection() {
   const posthog = usePostHog();
+  const [emailCopied, setEmailCopied] = useState(false);
+
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(CONTACT_EMAIL);
+    } catch {
+      const textarea = document.createElement("textarea");
+      textarea.value = CONTACT_EMAIL;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.left = "-9999px";
+      document.body.appendChild(textarea);
+      textarea.select();
+      const copied = document.execCommand("copy");
+      textarea.remove();
+      if (!copied) return;
+    }
+
+    setEmailCopied(true);
+    posthog.capture("contact_email_copied");
+    window.setTimeout(() => setEmailCopied(false), 2000);
+  }
 
   return (
     <section className="mx-auto mt-8 max-w-3xl lg:mt-10">
@@ -254,23 +280,38 @@ function ContactSection() {
       </h2>
       <div className="mt-6 flex w-full flex-col items-start space-y-6 rounded-[2rem] border border-slate-200/90 bg-white/95 p-6 text-left text-base leading-8 text-slate-900 shadow-md shadow-slate-300/40 md:p-8 md:text-lg">
         <p>
-          Feel free to send me an email{" "}
-          <span className="sm:hidden">
-            <a
-              href="mailto:ilhamwahabi.sikumbang@gmail.com"
-              className="font-semibold underline underline-offset-4"
-              onClick={() => posthog.capture("contact_email_clicked")}
-            >
-              here
-            </a>
+          Feel free to send me an email at{" "}
+          <span className="font-semibold">
+            {CONTACT_EMAIL.split("@")[0]}
+            <wbr />@{CONTACT_EMAIL.split("@")[1]}
           </span>
-          <span className="hidden sm:inline">
-            at{" "}
-            <span className="font-semibold">
-              ilhamwahabi.sikumbang@gmail.com
-            </span>
-          </span>
-          . I'm also available on{" "}
+          <button
+            type="button"
+            onClick={copyEmail}
+            aria-label={emailCopied ? "Email copied" : "Copy email address"}
+            aria-describedby={emailCopied ? "email-copied-tooltip" : undefined}
+            className={
+              emailCopied
+                ? "relative ml-1 inline-flex size-6 cursor-pointer items-center justify-center rounded-md align-middle text-sky-700"
+                : "relative ml-1 inline-flex size-6 cursor-pointer items-center justify-center rounded-md align-middle text-slate-500 transition hover:bg-slate-100 hover:text-slate-800"
+            }
+          >
+              {emailCopied ? (
+                <span
+                  id="email-copied-tooltip"
+                  role="tooltip"
+                  className="pointer-events-none absolute bottom-[calc(100%+0.5rem)] right-0 z-50 w-max rounded-lg border border-slate-200/90 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 shadow-lg shadow-slate-300/50"
+                >
+                  Email copied to clipboard
+                </span>
+              ) : null}
+              {emailCopied ? (
+                <LuCheck size={15} aria-hidden />
+              ) : (
+                <LuCopy size={15} aria-hidden />
+              )}
+          </button>{". "}
+          I'm also available on{" "}
           <a
             href="https://www.linkedin.com/in/ilhamwahabi"
             target="_blank"
