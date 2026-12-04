@@ -6,6 +6,7 @@ export type Blog = {
   title: string
   keywords: string[]
   description: string
+  date: string
   thumbnail?: Array<{ url?: string }>
 }
 

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { usePostHog } from "@posthog/react";
+import dayjs from "dayjs";
 import { FaRss } from "react-icons/fa6";
 import { loadBlogListData } from "#/lib/notion-server-fns";
 import { getSeoHead } from "#/lib/seo";
@@ -253,18 +254,30 @@ function Blogs() {
               <h2 className="text-xl font-semibold tracking-tight text-slate-950 transition group-hover:text-sky-700 md:text-2xl">
                 {blog.title}
               </h2>
-              <p className="mt-3 text-base leading-7 text-slate-600">
+              <p className="mt-2 text-base leading-7 text-slate-600">
                 {blog.description}
               </p>
-              <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-sky-700">
-                Read post
-                <span
-                  aria-hidden
-                  className="transition-transform duration-300 group-hover:translate-x-1"
-                >
-                  -&gt;
+              <div className="mt-5 flex items-center justify-between gap-4 border-t border-slate-200/80 pt-4">
+                {blog.date ? (
+                  <time
+                    dateTime={blog.date}
+                    className="text-sm text-slate-500"
+                  >
+                    {dayjs(blog.date).format("D MMMM YYYY")}
+                  </time>
+                ) : (
+                  <span />
+                )}
+                <span className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-sky-700">
+                  Read post
+                  <span
+                    aria-hidden
+                    className="transition-transform duration-300 group-hover:translate-x-1"
+                  >
+                    -&gt;
+                  </span>
                 </span>
-              </span>
+              </div>
             </Link>
           </li>
         ))}
