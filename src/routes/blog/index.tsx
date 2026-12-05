@@ -3,6 +3,7 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import { usePostHog } from "@posthog/react";
 import dayjs from "dayjs";
 import { FaRss } from "react-icons/fa6";
+import { LuSearch } from "react-icons/lu";
 import { loadBlogListData } from "#/lib/notion-server-fns";
 import { getSeoHead } from "#/lib/seo";
 
@@ -26,6 +27,7 @@ function Blogs() {
     null,
   );
   const [selectedTopic, setSelectedTopic] = useState<string | null>(null);
+  const [titleQuery, setTitleQuery] = useState("");
   const [listAnimEnabled, setListAnimEnabled] = useState(false);
 
   const languageKeywords = useMemo(() => {
@@ -72,7 +74,14 @@ function Blogs() {
     languageKeywords.length > 0 || topicKeywords.length > 0;
 
   const filteredBlogs = useMemo(() => {
+    const normalizedQuery = titleQuery.trim().toLocaleLowerCase();
     return blogs.filter((blog) => {
+      if (
+        normalizedQuery &&
+        !blog.title.toLocaleLowerCase().includes(normalizedQuery)
+      ) {
+        return false;
+      }
       if (
         selectedLanguage != null &&
         !blog.keywords.some((k) => k === selectedLanguage)
@@ -87,7 +96,7 @@ function Blogs() {
       }
       return true;
     });
-  }, [blogs, selectedLanguage, selectedTopic]);
+  }, [blogs, selectedLanguage, selectedTopic, titleQuery]);
 
   return (
     <main className="py-10 lg:py-16">
@@ -219,13 +228,35 @@ function Blogs() {
           )}
         </div>
       )}
-      <ul
+      <form
         className={
           hasFilterKeywords
-            ? "mx-auto mt-4 grid max-w-3xl gap-4 md:mt-6"
-            : "mx-auto mt-8 grid max-w-3xl gap-4 md:mt-12"
+            ? "mx-auto mt-6 w-full max-w-3xl"
+            : "mx-auto mt-8 w-full max-w-3xl md:mt-12"
         }
+        role="search"
+        onSubmit={(event) => event.preventDefault()}
       >
+        <label htmlFor="blog-title-search" className="sr-only">
+          Search posts by title
+        </label>
+        <div className="relative">
+          <LuSearch
+            aria-hidden
+            className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-slate-400"
+            size={18}
+          />
+          <input
+            id="blog-title-search"
+            type="search"
+            value={titleQuery}
+            onChange={(event) => setTitleQuery(event.target.value)}
+            placeholder="Search by title"
+            className="w-full rounded-full border border-slate-200 bg-white/80 py-3 pr-4 pl-11 text-base text-slate-900 shadow-sm shadow-slate-200/60 outline-none transition placeholder:text-slate-400 focus:border-sky-300 focus:ring-2 focus:ring-sky-200"
+          />
+        </div>
+      </form>
+      <ul className="mx-auto mt-6 grid max-w-3xl gap-4">
         {filteredBlogs.map((blog, index) => (
           <li
             key={`${blog.slug}-${selectedLanguage ?? "all"}-${selectedTopic ?? "all"}`}
@@ -285,6 +316,11 @@ function Blogs() {
       {blogs.length === 0 && (
         <p className="mt-10 text-center text-base md:text-2xl">
           Sorry, something went wrong 🙏
+        </p>
+      )}
+      {blogs.length > 0 && filteredBlogs.length === 0 && (
+        <p className="mx-auto mt-8 max-w-3xl text-center text-base text-slate-600">
+          No posts match that title.
         </p>
       )}
     </main>
