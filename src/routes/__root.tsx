@@ -368,6 +368,13 @@ function RootDocument({ children }: { children: ReactNode }) {
               >
                 <Link
                   className="transition hover:text-slate-950"
+                  to="/"
+                  activeOptions={{ exact: true }}
+                >
+                  Home
+                </Link>
+                <Link
+                  className="transition hover:text-slate-950"
                   to="/blog"
                   activeOptions={{ exact: true }}
                 >
