@@ -25,10 +25,15 @@ function Index() {
       <section className="mx-auto grid max-w-3xl items-center gap-10 rounded-[2.5rem] border border-white/80 bg-white/75 p-6 shadow-xl shadow-slate-200/60 backdrop-blur md:grid-cols-[1.15fr_0.85fr] md:p-10 lg:p-14">
         <div>
           <h1 className="max-w-3xl text-4xl font-semibold leading-tight tracking-tight text-slate-950 md:text-6xl">
-            Hi, <span className="text-sky-600">Ilham</span> here.
+            Hi, I'm <span className="text-sky-600">Ilham</span>
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-600 md:text-xl md:leading-9">
-            I create app that being used by millions and result in billions
+            I'm an{" "}
+            <span className={textHighlightClass}>experienced software engineer</span>{" "}
+            who has built apps that have generated{" "}
+            <span className="font-semibold text-sky-600">billions in revenue</span>, served{" "}
+            <span className="font-semibold text-sky-600">millions of users</span>, and used by{" "}
+            <span className="font-semibold text-sky-600">thousands of enterprises</span>.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
@@ -45,12 +50,15 @@ function Index() {
             </Link>
             <Link
               className="rounded-full border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-800 transition hover:-translate-y-0.5 hover:border-sky-200 hover:text-sky-700 hover:shadow-sm"
-              to="/blog"
+              to="/"
+              hash="contact"
+              hashScrollIntoView={{ behavior: "smooth", block: "start" }}
+              activeOptions={{ exact: true, includeHash: true }}
               onClick={() =>
-                posthog.capture("home_cta_clicked", { cta: "read_blog" })
+                posthog.capture("home_cta_clicked", { cta: "contact" })
               }
             >
-              Read Blog
+              Contact Me
             </Link>
           </div>
         </div>
