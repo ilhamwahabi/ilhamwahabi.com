@@ -209,6 +209,12 @@ function AboutSection() {
           Singapore, remote and on-site.
         </p>
         <p>
+          I've created a product-market-fit web app at an early-stage startup, a
+          frontend design system at a Series C e-commerce company, and a management dashboard
+          at a Series B logistics company. I've also built a customer-facing
+          app used by millions of users at a unicorn company.
+        </p>
+        <p>
           I'm used to working in early stage startups, so I'm{" "}
           <span className={textHighlightClass}>
             experienced in building products from the scratch
@@ -236,6 +242,32 @@ function AboutSection() {
           which helps keep my mind and body in excellent shape to produce
           high-quality work.
         </p>
+        <details className="group w-full">
+          <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
+            More of my preferences
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 16 16"
+              className="size-4 shrink-0 text-slate-400 transition duration-200 group-open:rotate-180"
+              fill="none"
+            >
+              <path
+                d="M4 6.25 8 10.25 12 6.25"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </summary>
+          <ul className="mt-4 list-disc space-y-2 pl-5 marker:text-sky-600">
+            <li>I don't like trading, but I like investing</li>
+            <li>I don't drink coffee, but I like tea</li>
+            <li>I don't like running, but I like swimming</li>
+            <li>I don't like summer, but I like winter</li>
+            <li>I don't like Windows, but I love Apple</li>
+          </ul>
+        </details>
       </div>
     </section>
   );
