@@ -294,7 +294,7 @@ function ContactSection() {
         <p>
           Feel free to send me an email at{" "}
           <span className="font-semibold">
-            ilhamwahabi.sikumbang@gmail.com
+            hi@ilhamwahabi.com
           </span>
           . I'm also available on{" "}
           <a
