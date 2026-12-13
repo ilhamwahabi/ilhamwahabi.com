@@ -261,10 +261,10 @@ function AboutSection() {
             </svg>
           </summary>
           <ul className="mt-4 list-disc space-y-2 pl-5 marker:text-sky-600">
-            <li>I don't like trading, but I like investing</li>
             <li>I don't drink coffee, but I like tea</li>
-            <li>I don't like running, but I like swimming</li>
             <li>I don't like summer, but I like winter</li>
+            <li>I don't like running, but I like swimming</li>
+            <li>I don't like trading, but I like investing</li>
             <li>I don't like Windows, but I love Apple</li>
           </ul>
         </details>
@@ -334,9 +334,9 @@ function ContactSection() {
         </p>
         <p>
           I'm{" "}
-          <span className={textHighlightClass}>open to new opportunities</span>.
-          However, I'm NOT interested in working on products related to:
-          gambling, adult content, credit, paylater, and conventional banking.
+          <span className={textHighlightClass}>open to new opportunities</span>,
+          and I'm open to relocation. I prefer to work on products that solve
+          problems for many people.
         </p>
         <p>Thanks for visiting!</p>
       </div>
