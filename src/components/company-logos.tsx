@@ -1,16 +1,20 @@
 type Company = {
   name: string;
   logo: string;
+  // Round tile for logos that are circles themselves, like a university seal.
+  round?: boolean;
 };
 
 // Every logo is a 200x200 square. Logos on a white background are trimmed and
-// centred at about 70% of the tile so they line up with the full-bleed ones.
-// Ordered so the best-known names (Traveloka, Dekoruma) sit in the
+// centred at about 70% of the tile so they line up with the full-bleed ones;
+// round logos fill the whole square and get a round tile.
+// Ordered so the best-known names (Traveloka, Dekoruma, ITB) sit in the
 // middle of the strip when the page first loads.
 const COMPANIES: Company[] = [
   { name: "Kargo Tech", logo: "/companies/kargo.webp" },
   { name: "Traveloka", logo: "/companies/traveloka.webp" },
   { name: "Dekoruma", logo: "/companies/dekoruma.webp" },
+  { name: "ITB", logo: "/companies/itb.webp", round: true },
   { name: "Sembly", logo: "/companies/sembly.webp" },
   { name: "Bersihin", logo: "/companies/bersihin.webp" },
   { name: "STOQO", logo: "/companies/stoqo.webp" },
@@ -26,7 +30,11 @@ function LogoList({ hidden = false }: { hidden?: boolean }) {
     >
       {COMPANIES.map((company) => (
         <li key={company.name} className="flex shrink-0 items-center gap-3">
-          <span className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-white shadow-sm shadow-slate-300/60">
+          <span
+            className={`flex size-10 shrink-0 items-center justify-center overflow-hidden bg-white shadow-sm shadow-slate-300/60 ${
+              company.round ? "rounded-full" : "rounded-xl"
+            }`}
+          >
             <img
               src={company.logo}
               alt=""
