@@ -1,5 +1,6 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { usePostHog } from "@posthog/react";
+import { CompanyLogos } from "#/components/company-logos";
 import { YEARS_OF_EXPERIENCE } from "#/const";
 import { featureFlags } from "#/lib/feature-flags";
 import { textHighlightClass, withTextHighlight } from "#/lib/highlight";
@@ -87,6 +88,8 @@ function Index() {
           </p>
         </div>
       </section>
+
+      <CompanyLogos />
 
       {featureFlags.aiCourses ? (
         <section className="mt-6 flex flex-col gap-6 rounded-[2rem] border border-sky-200/80 bg-gradient-to-br from-sky-50 to-white p-6 shadow-lg shadow-sky-100/80 md:flex-row md:items-center md:justify-between md:p-8 lg:mt-8">

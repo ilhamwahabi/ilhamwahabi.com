@@ -5,6 +5,16 @@
   --font-roboto: "Inter", ui-sans-serif, system-ui, sans-serif;
   --animate-blog-list-in: blog-list-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-mobile-menu-in: mobile-menu-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-logo-marquee: logo-marquee 40s linear infinite;
+
+  @keyframes logo-marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
 
   @keyframes mobile-menu-in {
     from {
