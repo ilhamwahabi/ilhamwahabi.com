@@ -34,15 +34,19 @@ function NotFound() {
 
 const AnimatedNavLink = ({
   to,
+  hash,
   children,
   isSelected,
   onPointerEnter,
+  onClick,
   setLinkRef,
 }: {
-  to: "/" | "/blog" | "/talk" | "/project";
+  to: NavLinkItem["to"];
+  hash?: NavSection;
   children: React.ReactNode;
   isSelected: boolean;
   onPointerEnter: () => void;
+  onClick: () => void;
   setLinkRef: (node: HTMLAnchorElement | null) => void;
 }) => {
   return (
@@ -52,24 +56,63 @@ const AnimatedNavLink = ({
         isSelected ? "text-white" : "text-slate-600 hover:text-slate-950"
       }`}
       onPointerEnter={onPointerEnter}
+      onClick={onClick}
       to={to}
-      activeOptions={{ exact: true }}
+      hash={hash}
+      hashScrollIntoView={hash ? sectionScrollOptions : undefined}
+      activeOptions={{ exact: true, includeHash: true }}
     >
       {children}
     </Link>
   );
 };
 
-const navLinks = [
-  { to: "/", label: "Home" },
-  { to: "/blog", label: "Blog" },
-  { to: "/talk", label: "Talk" },
-  { to: "/project", label: "Project" },
-] as const;
+type NavSection = "about" | "contact";
 
-const getActiveNavPath = (pathname: string) =>
-  navLinks.find(({ to }) => pathname === to || pathname.startsWith(`${to}/`))
-    ?.to;
+type NavLinkItem = {
+  key: string;
+  to: "/" | "/blog" | "/talk" | "/project";
+  hash?: NavSection;
+  label: string;
+};
+
+// About and Contact are sections of the home page, so they link to its headings.
+const navLinks: NavLinkItem[] = [
+  { key: "/", to: "/", label: "Home" },
+  { key: "/#about", to: "/", hash: "about", label: "About" },
+  { key: "/blog", to: "/blog", label: "Blog" },
+  { key: "/talk", to: "/talk", label: "Talk" },
+  { key: "/project", to: "/project", label: "Project" },
+  { key: "/#contact", to: "/", hash: "contact", label: "Contact" },
+];
+
+const sectionScrollOptions: ScrollIntoViewOptions = {
+  behavior: "smooth",
+  block: "start",
+};
+
+const getActiveNavPath = (pathname: string, hash: string) => {
+  const section = navLinks.find(
+    (link) => link.hash && pathname === link.to && hash === link.hash,
+  );
+  if (section) return section.key;
+
+  return navLinks.find(
+    (link) =>
+      !link.hash && (pathname === link.to || pathname.startsWith(`${link.to}/`)),
+  )?.key;
+};
+
+// Clicking a section link whose hash is already in the URL doesn't change the
+// route, so nothing would scroll; scroll to the heading by hand instead.
+const scrollToCurrentSection = (
+  link: NavLinkItem,
+  pathname: string,
+  hash: string,
+) => {
+  if (!link.hash || pathname !== link.to || hash !== link.hash) return;
+  document.getElementById(link.hash)?.scrollIntoView(sectionScrollOptions);
+};
 
 function HamburgerIcon({ isOpen }: { isOpen: boolean }) {
   const lineClass =
@@ -100,8 +143,8 @@ function HamburgerIcon({ isOpen }: { isOpen: boolean }) {
   );
 }
 
-function Navigation({ pathname }: { pathname: string }) {
-  const activePath = getActiveNavPath(pathname);
+function Navigation({ pathname, hash }: { pathname: string; hash: string }) {
+  const activePath = getActiveNavPath(pathname, hash);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
@@ -171,7 +214,7 @@ function Navigation({ pathname }: { pathname: string }) {
     <div ref={mobileMenuRef} className="relative">
       <button
         type="button"
-        className={`inline-flex size-10 shrink-0 items-center justify-center rounded-full transition duration-300 focus:outline-none focus:ring-2 focus:ring-slate-950/20 sm:hidden ${
+        className={`inline-flex size-10 shrink-0 items-center justify-center rounded-full transition duration-300 focus:outline-none focus:ring-2 focus:ring-slate-950/20 md:hidden ${
           isMobileMenuOpen
             ? "bg-slate-950 text-white"
             : "bg-slate-950/5 text-slate-700 hover:bg-slate-950 hover:text-white"
@@ -189,22 +232,29 @@ function Navigation({ pathname }: { pathname: string }) {
         {isMobileMenuOpen ? (
           <nav
             id="mobile-navigation"
-            className="absolute right-0 top-full z-40 mt-3 w-52 origin-top-right animate-mobile-menu-in rounded-2xl border border-white/80 bg-white/95 p-2 text-sm font-semibold shadow-xl shadow-slate-300/40 backdrop-blur-xl sm:hidden"
+            className="absolute right-0 top-full z-40 mt-3 w-52 origin-top-right animate-mobile-menu-in rounded-2xl border border-white/80 bg-white/95 p-2 text-sm font-semibold shadow-xl shadow-slate-300/40 backdrop-blur-xl md:hidden"
           >
-            {navLinks.map(({ to, label }) => (
+            {navLinks.map((link) => (
               <Link
-                key={to}
-                to={to}
-                activeOptions={{ exact: true }}
-                aria-current={activePath === to ? "page" : undefined}
+                key={link.key}
+                to={link.to}
+                hash={link.hash}
+                hashScrollIntoView={
+                  link.hash ? sectionScrollOptions : undefined
+                }
+                activeOptions={{ exact: true, includeHash: true }}
+                aria-current={activePath === link.key ? "page" : undefined}
                 className={`block rounded-xl px-4 py-3 transition duration-200 ${
-                  activePath === to
+                  activePath === link.key
                     ? "bg-slate-950 text-white"
                     : "text-slate-700 hover:bg-slate-950/5 hover:text-slate-950"
                 }`}
-                onClick={() => setIsMobileMenuOpen(false)}
+                onClick={() => {
+                  setIsMobileMenuOpen(false);
+                  scrollToCurrentSection(link, pathname, hash);
+                }}
               >
-                {label}
+                {link.label}
               </Link>
             ))}
           </nav>
@@ -212,7 +262,7 @@ function Navigation({ pathname }: { pathname: string }) {
 
         <nav
           ref={containerRef}
-          className="relative hidden items-center justify-center gap-1 rounded-full bg-slate-950/5 p-1 text-sm sm:flex"
+          className="relative hidden items-center justify-center gap-1 rounded-full bg-slate-950/5 p-1 text-sm md:flex"
           onPointerLeave={(e) => {
             // On real devices, touch often ends with a container pointerleave while
             // the route has not updated yet, which snapped the pill back to the old
@@ -232,20 +282,22 @@ function Navigation({ pathname }: { pathname: string }) {
               width: pill.width,
             }}
           />
-          {navLinks.map(({ to, label }) => (
+          {navLinks.map((link) => (
             <AnimatedNavLink
-              key={to}
-              to={to}
-              isSelected={selectedPath === to}
+              key={link.key}
+              to={link.to}
+              hash={link.hash}
+              isSelected={selectedPath === link.key}
               onPointerEnter={() => {
-                setSelectedPath(to);
-                movePillTo(to);
+                setSelectedPath(link.key);
+                movePillTo(link.key);
               }}
+              onClick={() => scrollToCurrentSection(link, pathname, hash)}
               setLinkRef={(node) => {
-                linkRefs.current[to] = node;
+                linkRefs.current[link.key] = node;
               }}
             >
-              {label}
+              {link.label}
             </AnimatedNavLink>
           ))}
         </nav>
@@ -343,7 +395,7 @@ function RootDocument({ children }: { children: ReactNode }) {
               <div className="flex w-full max-w-3xl items-center justify-between gap-3 rounded-full border border-white/80 bg-white/75 px-4 py-3 shadow-lg shadow-slate-200/50 backdrop-blur-xl md:px-5">
                 <h1 className="text-center text-base font-semibold tracking-tight text-slate-950 lg:text-lg">
                   <Link
-                    className="inline-flex items-center gap-2 rounded-full px-2 py-1 transition hover:text-sky-700"
+                    className="inline-flex items-center gap-2 whitespace-nowrap rounded-full px-2 py-1 transition hover:text-sky-700"
                     to="/"
                     activeOptions={{ exact: true, includeHash: true }}
                   >
@@ -355,7 +407,7 @@ function RootDocument({ children }: { children: ReactNode }) {
                     Ilham Wahabi
                   </Link>
                 </h1>
-                <Navigation pathname={pathname} />
+                <Navigation pathname={pathname} hash={hash} />
               </div>
             </header>
             <main className="relative z-10 flex-1">
@@ -366,34 +418,21 @@ function RootDocument({ children }: { children: ReactNode }) {
                 aria-label="Footer"
                 className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-semibold text-slate-600"
               >
-                <Link
-                  className="transition hover:text-slate-950"
-                  to="/"
-                  activeOptions={{ exact: true }}
-                >
-                  Home
-                </Link>
-                <Link
-                  className="transition hover:text-slate-950"
-                  to="/blog"
-                  activeOptions={{ exact: true }}
-                >
-                  Blog
-                </Link>
-                <Link
-                  className="transition hover:text-slate-950"
-                  to="/talk"
-                  activeOptions={{ exact: true }}
-                >
-                  Talk
-                </Link>
-                <Link
-                  className="transition hover:text-slate-950"
-                  to="/project"
-                  activeOptions={{ exact: true }}
-                >
-                  Project
-                </Link>
+                {navLinks.map((link) => (
+                  <Link
+                    key={link.key}
+                    className="transition hover:text-slate-950"
+                    to={link.to}
+                    hash={link.hash}
+                    hashScrollIntoView={
+                      link.hash ? sectionScrollOptions : undefined
+                    }
+                    activeOptions={{ exact: true, includeHash: true }}
+                    onClick={() => scrollToCurrentSection(link, pathname, hash)}
+                  >
+                    {link.label}
+                  </Link>
+                ))}
               </nav>
               <div className="flex flex-wrap items-center justify-center gap-3 text-lg text-slate-600 md:text-xl">
                 <FooterSocialLinks />
