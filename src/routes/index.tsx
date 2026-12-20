@@ -31,8 +31,8 @@ function Index() {
           <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-600 md:text-xl md:leading-9">
             I'm an{" "}
             <span className={textHighlightClass}>experienced software engineer</span>{" "}
-            who has built apps that have generated billions in revenue, served millions of users,
-            and used by thousands of enterprises.
+            who has built apps that have made billions in revenue, served millions of users,
+            and been used by thousands of enterprises.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
