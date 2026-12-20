@@ -18,6 +18,7 @@ import { Route as BlogIndexRouteImport } from './routes/blog/index'
 import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
 import { Route as IngestSplatRouteImport } from './routes/ingest/$'
 import { Route as ProjectIndexRouteImport } from './routes/project/index'
+import { Route as ProjectBarakahDaysRouteImport } from './routes/project/barakah-days'
 import { Route as TalkIndexRouteImport } from './routes/talk/index'
 
 const IndexRoute = IndexRouteImport.update({
@@ -65,6 +66,11 @@ const ProjectIndexRoute = ProjectIndexRouteImport.update({
   path: '/project/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProjectBarakahDaysRoute = ProjectBarakahDaysRouteImport.update({
+  id: '/project/barakah-days',
+  path: '/project/barakah-days',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TalkIndexRoute = TalkIndexRouteImport.update({
   id: '/talk/',
   path: '/talk/',
@@ -79,6 +85,7 @@ export interface FileRoutesByFullPath {
   '/ingest': typeof IngestRouteWithChildren
   '/blog/$slug': typeof BlogSlugRoute
   '/ingest/$': typeof IngestSplatRoute
+  '/project/barakah-days': typeof ProjectBarakahDaysRoute
   '/blog/': typeof BlogIndexRoute
   '/project/': typeof ProjectIndexRoute
   '/talk/': typeof TalkIndexRoute
@@ -91,6 +98,7 @@ export interface FileRoutesByTo {
   '/ingest': typeof IngestRouteWithChildren
   '/blog/$slug': typeof BlogSlugRoute
   '/ingest/$': typeof IngestSplatRoute
+  '/project/barakah-days': typeof ProjectBarakahDaysRoute
   '/blog': typeof BlogIndexRoute
   '/project': typeof ProjectIndexRoute
   '/talk': typeof TalkIndexRoute
@@ -104,6 +112,7 @@ export interface FileRoutesById {
   '/ingest': typeof IngestRouteWithChildren
   '/blog/$slug': typeof BlogSlugRoute
   '/ingest/$': typeof IngestSplatRoute
+  '/project/barakah-days': typeof ProjectBarakahDaysRoute
   '/blog/': typeof BlogIndexRoute
   '/project/': typeof ProjectIndexRoute
   '/talk/': typeof TalkIndexRoute
@@ -118,6 +127,7 @@ export interface FileRouteTypes {
     | '/ingest'
     | '/blog/$slug'
     | '/ingest/$'
+    | '/project/barakah-days'
     | '/blog/'
     | '/project/'
     | '/talk/'
@@ -130,6 +140,7 @@ export interface FileRouteTypes {
     | '/ingest'
     | '/blog/$slug'
     | '/ingest/$'
+    | '/project/barakah-days'
     | '/blog'
     | '/project'
     | '/talk'
@@ -142,6 +153,7 @@ export interface FileRouteTypes {
     | '/ingest'
     | '/blog/$slug'
     | '/ingest/$'
+    | '/project/barakah-days'
     | '/blog/'
     | '/project/'
     | '/talk/'
@@ -154,6 +166,7 @@ export interface RootRouteChildren {
   FeedRoute: typeof FeedRoute
   IngestRoute: typeof IngestRouteWithChildren
   BlogSlugRoute: typeof BlogSlugRoute
+  ProjectBarakahDaysRoute: typeof ProjectBarakahDaysRoute
   BlogIndexRoute: typeof BlogIndexRoute
   ProjectIndexRoute: typeof ProjectIndexRoute
   TalkIndexRoute: typeof TalkIndexRoute
@@ -224,6 +237,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/project/barakah-days': {
+      id: '/project/barakah-days'
+      path: '/project/barakah-days'
+      fullPath: '/project/barakah-days'
+      preLoaderRoute: typeof ProjectBarakahDaysRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/talk/': {
       id: '/talk/'
       path: '/talk'
@@ -252,6 +272,7 @@ const rootRouteChildren: RootRouteChildren = {
   FeedRoute: FeedRoute,
   IngestRoute: IngestRouteWithChildren,
   BlogSlugRoute: BlogSlugRoute,
+  ProjectBarakahDaysRoute: ProjectBarakahDaysRoute,
   BlogIndexRoute: BlogIndexRoute,
   ProjectIndexRoute: ProjectIndexRoute,
   TalkIndexRoute: TalkIndexRoute,
