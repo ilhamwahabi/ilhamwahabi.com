@@ -413,31 +413,33 @@ function RootDocument({ children }: { children: ReactNode }) {
             <main className="relative z-10 flex-1">
               <div className="mx-auto w-full max-w-5xl px-5">{children}</div>
             </main>
-            <footer className="relative z-10 mx-auto mt-10 flex w-full max-w-5xl flex-col items-center gap-8 border-t border-slate-200/80 px-5 py-10 lg:mt-16">
-              <nav
-                aria-label="Footer"
-                className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-semibold text-slate-600"
-              >
-                {navLinks.map((link) => (
-                  <Link
-                    key={link.key}
-                    className="transition hover:text-slate-950"
-                    to={link.to}
-                    hash={link.hash}
-                    hashScrollIntoView={
-                      link.hash ? sectionScrollOptions : undefined
-                    }
-                    activeOptions={{ exact: true, includeHash: true }}
-                    onClick={() => scrollToCurrentSection(link, pathname, hash)}
-                  >
-                    {link.label}
-                  </Link>
-                ))}
-              </nav>
-              <div className="flex flex-wrap items-center justify-center gap-3 text-lg text-slate-600 md:text-xl">
-                <FooterSocialLinks />
-              </div>
-            </footer>
+            <div className="relative z-10 px-5">
+              <footer className="mx-auto mt-10 flex w-full max-w-3xl flex-col items-center gap-8 border-t border-slate-200/80 py-10 lg:mt-16">
+                <nav
+                  aria-label="Footer"
+                  className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-semibold text-slate-600"
+                >
+                  {navLinks.map((link) => (
+                    <Link
+                      key={link.key}
+                      className="transition hover:text-slate-950"
+                      to={link.to}
+                      hash={link.hash}
+                      hashScrollIntoView={
+                        link.hash ? sectionScrollOptions : undefined
+                      }
+                      activeOptions={{ exact: true, includeHash: true }}
+                      onClick={() => scrollToCurrentSection(link, pathname, hash)}
+                    >
+                      {link.label}
+                    </Link>
+                  ))}
+                </nav>
+                <div className="flex flex-wrap items-center justify-center gap-3 text-lg text-slate-600 md:text-xl">
+                  <FooterSocialLinks />
+                </div>
+              </footer>
+            </div>
           </div>
         </PostHogProvider>
         <Scripts />
