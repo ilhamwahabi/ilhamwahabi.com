@@ -1,20 +1,26 @@
 import { Link, createFileRoute } from "@tanstack/react-router";
 import { usePostHog } from "@posthog/react";
+import {
+  FiArrowDown,
+  FiArrowRight,
+  FiArrowUpRight,
+  FiMail,
+  FiMapPin,
+} from "react-icons/fi";
 import { CompanyLogos } from "#/components/company-logos";
 import { YEARS_OF_EXPERIENCE } from "#/const";
 import { featureFlags } from "#/lib/feature-flags";
-import { textHighlightClass, withTextHighlight } from "#/lib/highlight";
 import { getSeoHead } from "#/lib/seo";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    ...getSeoHead({
+  head: () =>
+    getSeoHead({
       title: "",
-      description: "UI Engineer based in Jakarta, Indonesia",
+      description:
+        "Ilham Wahabi is a frontend engineer at Traveloka based in Jakarta, Indonesia.",
       url: "",
-      keywords: "about,contact,tentang,hubungi",
+      keywords: "about,contact,tentang,hubungi,portfolio,frontend engineer",
     }),
-  }),
   component: Index,
 });
 
@@ -22,33 +28,43 @@ function Index() {
   const posthog = usePostHog();
 
   return (
-    <div className="py-10">
-      <section className="mx-auto grid max-w-3xl items-center gap-10 rounded-[2.5rem] border border-white/80 bg-white/75 p-6 shadow-xl shadow-slate-200/60 backdrop-blur md:grid-cols-[1.15fr_0.85fr] md:p-10 lg:p-14">
-        <div>
-          <h1 className="max-w-3xl text-4xl font-semibold leading-tight tracking-tight text-slate-950 md:text-6xl">
-            Hi, I'm <span className="text-sky-600">Ilham</span>
-          </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-600 md:text-xl md:leading-9">
-            I'm an{" "}
-            <span className={textHighlightClass}>experienced software engineer</span>{" "}
-            who has built apps that have made billions in revenue, served millions of users,
-            and been used by thousands of enterprises.
+    <div className="mx-auto max-w-[60rem] pt-1 pb-2 md:pt-3">
+      <section className="relative isolate overflow-hidden rounded-[2rem] border border-white bg-[#fffefa] shadow-xl shadow-slate-300/30 md:rounded-[2.5rem]">
+        <img
+          src="/jakarta.svg"
+          alt="A train passing Jakarta’s National Monument"
+          width={600}
+          height={400}
+          fetchPriority="high"
+          className="absolute inset-x-0 bottom-0 -z-10 h-[54vw] w-full object-cover object-bottom [mask-image:linear-gradient(transparent,black_21%)] md:left-auto md:h-full md:w-[59%] md:object-right-bottom md:[mask-image:linear-gradient(to_right,transparent_14%,black_37%)] lg:[mask-image:linear-gradient(to_right,transparent_6%,black_37%)]"
+        />
+        <div className="px-5 pt-8 pb-[calc(54vw+1rem)] min-[370px]:px-6 sm:px-10 md:w-[56%] md:py-11 lg:px-12 lg:py-12">
+          <p className="flex items-center gap-1.5 text-sm font-medium text-slate-600">
+            <FiMapPin className="text-sky-700" aria-hidden />
+            Jakarta, Indonesia
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link
-              className="rounded-full bg-slate-950 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-slate-300 transition hover:-translate-y-0.5 hover:bg-slate-800"
-              to="/"
-              hash="about"
-              hashScrollIntoView={{ behavior: "smooth", block: "start" }}
-              activeOptions={{ exact: true, includeHash: true }}
-              onClick={() =>
-                posthog.capture("home_cta_clicked", { cta: "about_me" })
-              }
+          <h1 className="mt-4 text-[clamp(2.25rem,11vw,4.5rem)] leading-[1.06] font-semibold tracking-[-0.065em] text-slate-950 md:text-[clamp(3.25rem,6.7vw,4.375rem)]">
+            Hi, I’m{" "}
+            <em className="font-[Georgia,serif] ml-[0.04em] text-[1.09em] font-normal tracking-[-0.06em] text-sky-700">
+              Ilham.
+            </em>
+          </h1>
+          <p className="mt-4 max-w-sm text-base leading-relaxed text-pretty text-slate-600 lg:text-lg lg:leading-8">
+            I’m a frontend engineer at{" "}
+            <a
+              href="https://www.traveloka.com"
+              target="_blank"
+              rel="noreferrer"
+              className="font-semibold text-slate-950 hover:text-sky-700"
             >
-              About me
-            </Link>
+              Traveloka
+            </a>
+            . I build web and mobile apps that help people book bus and train
+            tickets.
+          </p>
+          <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 min-[370px]:gap-x-5 sm:gap-x-7">
             <Link
-              className="rounded-full border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-800 transition hover:-translate-y-0.5 hover:border-sky-200 hover:text-sky-700 hover:shadow-sm"
+              className="inline-flex items-center gap-2 rounded-full bg-slate-950 px-3 py-3 min-[370px]:px-4 text-sm font-semibold text-white shadow-md shadow-slate-300/60 transition hover:bg-sky-800 sm:px-5"
               to="/"
               hash="contact"
               hashScrollIntoView={{ behavior: "smooth", block: "start" }}
@@ -57,39 +73,27 @@ function Index() {
                 posthog.capture("home_cta_clicked", { cta: "contact" })
               }
             >
-              Contact Me
+              Get in touch{" "}
+              <FiMail className="hidden min-[360px]:block" aria-hidden />
+            </Link>
+            <Link
+              className="inline-flex items-center gap-1.5 py-3 text-sm font-semibold text-slate-700 transition hover:text-sky-700"
+              to="/"
+              hash="about"
+              hashScrollIntoView={{ behavior: "smooth", block: "start" }}
+              activeOptions={{ exact: true, includeHash: true }}
+              onClick={() =>
+                posthog.capture("home_cta_clicked", { cta: "about_me" })
+              }
+            >
+              About me <FiArrowDown aria-hidden />
             </Link>
           </div>
-        </div>
-
-        <div className="rounded-[2rem] border border-slate-200/80 bg-gradient-to-br from-slate-950 to-slate-800 p-6 text-white shadow-2xl shadow-slate-300/70">
-          <p className="text-sm uppercase tracking-[0.28em] text-sky-200">
-            Currently
-          </p>
-          <p className="mt-4 text-2xl font-semibold leading-snug">
-            Software Engineer at{" "}
-            <a
-              href="https://www.traveloka.com"
-              target="_blank"
-              rel="noreferrer"
-              className="text-sky-300"
-            >
-              Traveloka
-            </a>
-            <img
-              src="/traveloka-logo.png"
-              alt="Traveloka"
-              className="-mt-2 ml-1 inline-block h-8 w-8"
-            />
-          </p>
-          <p className="mt-6 text-sm leading-7 text-slate-300">
-            Part of the Bus & Train team. I develop customer-facing web,
-            Android, and iOS apps, as well as internal tools.
-          </p>
         </div>
       </section>
 
       <CompanyLogos />
+      <SelectedWork />
 
       {featureFlags.aiCourses ? (
         <section className="mt-6 flex flex-col gap-6 rounded-[2rem] border border-sky-200/80 bg-gradient-to-br from-sky-50 to-white p-6 shadow-lg shadow-sky-100/80 md:flex-row md:items-center md:justify-between md:p-8 lg:mt-8">
@@ -119,141 +123,149 @@ function Index() {
         </section>
       ) : null}
 
-      <AboutSection />
-      <ContactSection />
+      <div className="mt-8 grid items-start gap-6 lg:grid-cols-[1.35fr_1fr] lg:gap-10">
+        <AboutSection />
+        <ContactSection />
+      </div>
     </div>
+  );
+}
+
+const heading =
+  "text-xl min-[370px]:text-2xl font-semibold tracking-tight sm:text-3xl";
+
+const selectedWork = [
+  {
+    name: "Traveloka",
+    icon: "/companies/traveloka.webp",
+    description: "Ticket booking and tools for the Bus & Train team",
+    platform: "Web, Android & iOS",
+    href: "https://www.traveloka.com",
+  },
+  {
+    name: "Barakah Days",
+    icon: "/projects/barakah-days-icon.png",
+    description: "Islamic calendar and reminders in eight languages",
+    platform: "iPhone app",
+    to: "/project/barakah-days",
+  },
+  {
+    name: "Scenerator",
+    description: "A mockup tool for social posts and chats",
+    platform: "Web app",
+    href: "https://scenerator.com",
+  },
+] as const;
+
+function SelectedWork() {
+  const posthog = usePostHog();
+
+  return (
+    <section className="mt-8 rounded-[2rem] border border-white bg-white/80 px-5 pt-5 pb-1 shadow-lg shadow-slate-300/20 sm:px-9 sm:pt-7 sm:pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-x-2">
+        <h2 className={heading}>Selected work</h2>
+        <Link
+          to="/project"
+          className="inline-flex min-h-11 min-w-11 items-center justify-end gap-1.5 text-sm font-semibold text-sky-700 hover:text-sky-900"
+        >
+          <span className="max-[369px]:sr-only">All projects</span>
+          <FiArrowRight aria-hidden />
+        </Link>
+      </div>
+      <div className="mt-2 divide-y divide-slate-200">
+        {selectedWork.map((work) => {
+          const Arrow = "href" in work ? FiArrowUpRight : FiArrowRight;
+          const props = {
+            className: "group flex items-center gap-3 py-5 sm:gap-5",
+            onClick: () =>
+              posthog.capture("project_link_opened", {
+                project_name: work.name,
+              }),
+          };
+          const content = (
+            <>
+              {"icon" in work ? (
+                <img
+                  src={work.icon}
+                  width={52}
+                  height={52}
+                  alt=""
+                  className="size-11 shrink-0 rounded-xl sm:size-13"
+                />
+              ) : (
+                <span
+                  aria-hidden
+                  className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#fbede2] font-[Georgia,serif] text-3xl font-bold text-[#be4419] sm:size-13"
+                >
+                  S
+                </span>
+              )}
+              <span>
+                <span className="block font-semibold tracking-tight text-slate-950 transition group-hover:text-sky-700 sm:text-lg">
+                  {work.name}
+                </span>
+                <span className="mt-0.5 block text-sm text-pretty text-slate-600 sm:text-base">
+                  {work.description}
+                </span>
+              </span>
+              <span className="ml-auto hidden shrink-0 text-sm text-slate-500 md:block">
+                {work.platform}
+              </span>
+              <Arrow
+                aria-hidden
+                className="ml-auto size-5 shrink-0 text-slate-500 transition group-hover:text-sky-700 md:ml-2"
+              />
+            </>
+          );
+
+          return "href" in work ? (
+            <a
+              key={work.name}
+              href={work.href}
+              target="_blank"
+              rel="noreferrer"
+              {...props}
+            >
+              {content}
+            </a>
+          ) : (
+            <Link key={work.name} to={work.to} {...props}>
+              {content}
+            </Link>
+          );
+        })}
+      </div>
+    </section>
   );
 }
 
 function AboutSection() {
   return (
-    <section className="mx-auto mt-8 max-w-3xl lg:mt-10">
-      <h2
-        id="about"
-        className="scroll-mt-8 text-left text-sm font-semibold uppercase tracking-[0.28em] text-sky-600"
-      >
-        <Link
-          to="/"
-          hash="about"
-          activeOptions={{ exact: true, includeHash: true }}
-        >
-          About
+    <section className="px-2 pt-3 sm:px-9 lg:pr-0 lg:pt-7">
+      <h2 id="about" className={`${heading} scroll-mt-8`}>
+        <Link to="/" hash="about">
+          About me
         </Link>
       </h2>
-      <div className="mt-6 flex w-full flex-col items-start space-y-6 rounded-[2rem] border border-slate-200/90 bg-white/95 p-6 text-left text-base leading-8 text-slate-900 shadow-md shadow-slate-300/40 md:p-8 md:text-lg">
+      <div className="mt-4 space-y-4 leading-7 text-pretty text-slate-700">
         <p>
-          My name is Ilham Wahabi,{" "}
-          <span className={textHighlightClass}>you can call me Ilham</span>. I'm
-          a software engineer based in Indonesia 🇮🇩 .
+          I studied Informatics at Institut Teknologi Bandung. For over{" "}
+          {YEARS_OF_EXPERIENCE} years, I’ve worked with teams in Indonesia and
+          Singapore, from early-stage startups to companies serving millions of
+          people.
         </p>
         <p>
-          Currently I'm working as a{" "}
-          <span className={textHighlightClass} tabIndex={0}>
-            Frontend Engineer
-          </span>{" "}
-          at{" "}
-          <span
-            className={withTextHighlight(
-              "group/tvk relative inline cursor-help underline decoration-slate-600 decoration-dotted decoration-2 underline-offset-[5px] outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2",
-            )}
-            tabIndex={0}
-          >
-            Traveloka
-            <span
-              role="tooltip"
-              className="pointer-events-none absolute bottom-[calc(100%+0.5rem)] left-1/2 z-50 w-max max-w-[min(18rem,calc(100vw-2rem))] -translate-x-1/2 rounded-xl border border-slate-200/90 bg-white p-2.5 opacity-0 shadow-lg shadow-slate-300/50 transition-opacity duration-200 group-hover/tvk:opacity-100 group-focus-within/tvk:opacity-100"
-            >
-              <img
-                src="/traveloka-logo.png"
-                alt="Traveloka logo"
-                className="mx-auto block h-auto max-h-20 w-auto max-w-full"
-                width={220}
-                height={79}
-                loading="lazy"
-                decoding="async"
-              />
-            </span>
-          </span>
-          , a leading online travel platform in Southeast Asia.
+          I’ve built a design system for e-commerce and a dashboard for
+          logistics teams. I also enjoy making interfaces faster and mentoring
+          junior engineers.
         </p>
         <p>
-          I'm graduated from{" "}
-          <span
-            className={withTextHighlight(
-              "group/itb relative inline cursor-help underline decoration-slate-600 decoration-dotted decoration-2 underline-offset-[5px] outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2",
-            )}
-            tabIndex={0}
-          >
-            Institut Teknologi Bandung
-            <span
-              role="tooltip"
-              className="pointer-events-none absolute bottom-[calc(100%+0.5rem)] left-1/2 z-50 w-max max-w-[min(18rem,calc(100vw-2rem))] -translate-x-1/2 rounded-xl border border-slate-200/90 bg-white p-2.5 opacity-0 shadow-lg shadow-slate-300/50 transition-opacity duration-200 group-hover/itb:opacity-100 group-focus-within/itb:opacity-100"
-            >
-              <img
-                src="/itb-logo.png"
-                alt="Institut Teknologi Bandung logo"
-                className="mx-auto block h-auto max-h-20 w-auto max-w-full"
-                width={220}
-                height={88}
-                loading="lazy"
-                decoding="async"
-              />
-            </span>
-          </span>{" "}
-          with bachelor degree in Informatics (Computer Science).
+          Away from the keyboard, I’m usually reading a book or playing
+          badminton.
         </p>
-        <p>
-          I have over{" "}
-          <span className={textHighlightClass}>
-            {YEARS_OF_EXPERIENCE} years of experience
-          </span>{" "}
-          as a software engineer especially on frontend web development. I have
-          worked across various industries with companies based in Indonesia and
-          Singapore, remote and on-site.
-        </p>
-        <div>
-          <p>I've built:</p>
-          <ul className="mt-2 list-disc space-y-1 pl-6 marker:text-slate-400">
-            <li>A product-market-fit web app at an early-stage startup</li>
-            <li>A frontend design system at a Series C e-commerce company</li>
-            <li>A management dashboard at a Series B logistics company</li>
-            <li>
-              A customer-facing app used by millions of users at a unicorn
-              company
-            </li>
-          </ul>
-        </div>
-        <p>
-          I'm used to working in early stage startups, so I'm{" "}
-          <span className={textHighlightClass}>
-            experienced in building products from the scratch
-          </span>{" "}
-          and working in a fast-paced environment.
-        </p>
-        <p>
-          I've been working in established companies too, so I know how to
-          improve existing products and{" "}
-          <span className={textHighlightClass}>
-            comfortable with working in large & cross-functional teams
-          </span>
-          .
-        </p>
-        <p>
-          I'm skilled at crafting clean and intuitive UIs, have
-          experience in mentoring junior developers,{" "}
-          <span className={textHighlightClass}>
-            possess experiences in frontend performance optimization
-          </span>
-          , and have been utilizing AI to enhance my development workflow.
-        </p>
-        <p>
-          Aside from coding, I enjoy reading books 📖 and playing badminton 🏸{" "}
-          which helps keep my mind and body in excellent shape to produce
-          high-quality work.
-        </p>
-        <details className="group w-full">
-          <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
-            More of my preferences
+        <details className="group text-sm">
+          <summary className="inline-flex min-h-11 cursor-pointer font-semibold text-sky-700 list-none items-center gap-1.5 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
+            A few more things about me
             <svg
               aria-hidden="true"
               viewBox="0 0 16 16"
@@ -286,66 +298,54 @@ function ContactSection() {
   const posthog = usePostHog();
 
   return (
-    <section className="mx-auto mt-8 max-w-3xl lg:mt-10">
-      <h2
-        id="contact"
-        className="scroll-mt-8 text-left text-sm font-semibold uppercase tracking-[0.28em] text-sky-600"
-      >
-        <Link
-          to="/"
-          hash="contact"
-          activeOptions={{ exact: true, includeHash: true }}
-        >
-          Contact
+    <section className="rounded-[2rem] bg-gradient-to-br from-slate-950 to-slate-800 p-6 text-white shadow-lg shadow-slate-300/40 sm:p-8">
+      <h2 id="contact" className={`${heading} scroll-mt-8`}>
+        <Link to="/" hash="contact">
+          Get in touch
         </Link>
       </h2>
-      <div className="mt-6 flex w-full flex-col items-start space-y-6 rounded-[2rem] border border-slate-200/90 bg-white/95 p-6 text-left text-base leading-8 text-slate-900 shadow-md shadow-slate-300/40 md:p-8 md:text-lg">
-        <p>
-          Let's connect on{" "}
-          <a
-            href="https://linkedin.com/in/ilhamwahabi"
-            target="_blank"
-            rel="noreferrer"
-            className="font-semibold underline underline-offset-4"
-            onClick={() => posthog.capture("contact_linkedin_clicked")}
-          >
-            LinkedIn
-          </a>{" "}
-          and{" "}
-          <a
-            href="https://x.com/ilhamwgx"
-            target="_blank"
-            rel="noreferrer"
-            className="font-semibold underline underline-offset-4"
-            onClick={() => posthog.capture("contact_x_clicked")}
-          >
-            X
-          </a>
-          !
-        </p>
-        <p>
-          I'm{" "}
-          <span className={textHighlightClass}>open to new opportunities</span>{" "}
-          and willing to relocate. I'm particularly interested in building
-          products that solve real problems for a large number of people. Feel
-          free to reach out at{" "}
-          <span className="font-semibold">hi@ilhamwahabi.com</span>.
-        </p>
-        <p>
-          If you'd like to chat about career growth, interview preparation,
-          software engineering, or product development, you can{" "}
-          <a
-            href="https://cal.com/ilham-wahabi/1-1"
-            target="_blank"
-            rel="noreferrer"
-            className="font-semibold underline underline-offset-4"
-            onClick={() => posthog.capture("contact_meeting_booked")}
-          >
-            book a 1:1 consultation
-          </a>{" "}
-          with me. I'd be happy to share what I've learned along the way.
-        </p>
-        <p>Thanks for stopping by!</p>
+      <p className="mt-4 leading-7 text-slate-300">
+        I’m open to new opportunities and willing to relocate. Have a role in
+        mind?
+      </p>
+      <a
+        className="mt-3 inline-flex items-center gap-2 py-2 font-semibold text-sky-300 hover:text-sky-100"
+        href="mailto:hi@ilhamwahabi.com"
+      >
+        <FiMail aria-hidden /> hi@ilhamwahabi.com
+      </a>
+      <p className="mt-4 border-t border-slate-600 pt-5 leading-7 text-slate-300">
+        For career advice or interview prep,{" "}
+        <a
+          href="https://cal.com/ilham-wahabi/1-1"
+          target="_blank"
+          rel="noreferrer"
+          className="font-semibold whitespace-nowrap text-white underline underline-offset-4 hover:text-sky-300"
+          onClick={() => posthog.capture("contact_meeting_booked")}
+        >
+          book a 1:1 consultation
+        </a>
+        .
+      </p>
+      <div className="mt-4 flex gap-5 text-sm font-semibold">
+        <a
+          href="https://linkedin.com/in/ilhamwahabi"
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-1 py-2 hover:text-sky-300"
+          onClick={() => posthog.capture("contact_linkedin_clicked")}
+        >
+          LinkedIn <FiArrowUpRight aria-hidden />
+        </a>
+        <a
+          href="https://x.com/ilhamwgx"
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-1 py-2 hover:text-sky-300"
+          onClick={() => posthog.capture("contact_x_clicked")}
+        >
+          X <FiArrowUpRight aria-hidden />
+        </a>
       </div>
     </section>
   );
