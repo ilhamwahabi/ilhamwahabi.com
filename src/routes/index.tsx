@@ -295,13 +295,9 @@ function ContactSection() {
       </h2>
       <div className="mt-6 flex w-full flex-col items-start space-y-6 rounded-[2rem] border border-slate-200/90 bg-white/95 p-6 text-left text-base leading-8 text-slate-900 shadow-md shadow-slate-300/40 md:p-8 md:text-lg">
         <p>
-          Feel free to send me an email at{" "}
-          <span className="font-semibold">
-            hi@ilhamwahabi.com
-          </span>
-          . I'm also available on{" "}
+          Hi there! Let's connect on{" "}
           <a
-            href="https://www.linkedin.com/in/ilhamwahabi"
+            href="https://linkedin.com/in/ilhamwahabi"
             target="_blank"
             rel="noreferrer"
             className="font-semibold underline underline-offset-4"
@@ -309,7 +305,7 @@ function ContactSection() {
           >
             LinkedIn
           </a>{" "}
-          and{" "}
+          or{" "}
           <a
             href="https://x.com/ilhamwgx"
             target="_blank"
@@ -322,7 +318,16 @@ function ContactSection() {
           .
         </p>
         <p>
-          You can{" "}
+          I'm{" "}
+          <span className={textHighlightClass}>open to new opportunities</span>{" "}
+          and willing to relocate. I'm particularly interested in building
+          products that solve real problems for a large number of people. Feel
+          free to reach out at{" "}
+          <span className="font-semibold">hi@ilhamwahabi.com</span>.
+        </p>
+        <p>
+          If you'd like to chat about career growth, interview preparation,
+          software engineering, or product development, you can{" "}
           <a
             href="https://cal.com/ilham-wahabi/1-1"
             target="_blank"
@@ -330,18 +335,11 @@ function ContactSection() {
             className="font-semibold underline underline-offset-4"
             onClick={() => posthog.capture("contact_meeting_booked")}
           >
-            book a consultation
+            book a 1:1 consultation
           </a>{" "}
-          with me if you'd like to discuss career, interview, tech, product
-          development, or anything else. I'll try my best to help you.
+          with me. I'd be happy to share what I've learned along the way.
         </p>
-        <p>
-          I'm{" "}
-          <span className={textHighlightClass}>open to new opportunities</span>,
-          and I'm open to relocation. I prefer to work on products that solve
-          problems for many people.
-        </p>
-        <p>Thanks for visiting!</p>
+        <p>Thanks for stopping by!</p>
       </div>
     </section>
   );

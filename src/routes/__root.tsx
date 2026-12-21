@@ -417,7 +417,7 @@ function RootDocument({ children }: { children: ReactNode }) {
               <footer className="mx-auto mt-10 flex w-full max-w-3xl flex-col items-center gap-8 border-t border-slate-200/80 py-10 lg:mt-16">
                 <nav
                   aria-label="Footer"
-                  className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm font-semibold text-slate-600"
+                  className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 px-3 sm:gap-x-6 text-sm font-semibold text-slate-600"
                 >
                   {navLinks.map((link) => (
                     <Link
