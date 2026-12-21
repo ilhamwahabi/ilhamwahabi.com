@@ -211,12 +211,18 @@ function AboutSection() {
           worked across various industries with companies based in Indonesia and
           Singapore, remote and on-site.
         </p>
-        <p>
-          I've created a product-market-fit web app at an early-stage startup, a
-          frontend design system at a Series C e-commerce company, and a management dashboard
-          at a Series B logistics company. I've also built a customer-facing
-          app used by millions of users at a unicorn company.
-        </p>
+        <div>
+          <p>I've built:</p>
+          <ul className="mt-2 list-disc space-y-1 pl-6 marker:text-slate-400">
+            <li>A product-market-fit web app at an early-stage startup</li>
+            <li>A frontend design system at a Series C e-commerce company</li>
+            <li>A management dashboard at a Series B logistics company</li>
+            <li>
+              A customer-facing app used by millions of users at a unicorn
+              company
+            </li>
+          </ul>
+        </div>
         <p>
           I'm used to working in early stage startups, so I'm{" "}
           <span className={textHighlightClass}>
@@ -295,7 +301,7 @@ function ContactSection() {
       </h2>
       <div className="mt-6 flex w-full flex-col items-start space-y-6 rounded-[2rem] border border-slate-200/90 bg-white/95 p-6 text-left text-base leading-8 text-slate-900 shadow-md shadow-slate-300/40 md:p-8 md:text-lg">
         <p>
-          Hi there! Let's connect on{" "}
+          Let's connect on{" "}
           <a
             href="https://linkedin.com/in/ilhamwahabi"
             target="_blank"
@@ -305,7 +311,7 @@ function ContactSection() {
           >
             LinkedIn
           </a>{" "}
-          or{" "}
+          and{" "}
           <a
             href="https://x.com/ilhamwgx"
             target="_blank"
@@ -315,7 +321,7 @@ function ContactSection() {
           >
             X
           </a>
-          .
+          !
         </p>
         <p>
           I'm{" "}
