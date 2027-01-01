@@ -5,9 +5,9 @@ import { getSeoHead } from '#/lib/seo'
 export const Route = createFileRoute('/project/barakah-days')({
   head: () =>
     getSeoHead({
-      title: 'Barakah Days Support and Privacy Policy',
+      title: 'Barakah Days',
       description:
-        'Barakah Days reminds you of the Islamic days and seasons when good deeds are multiplied. Support and privacy policy.',
+        'Barakah Days reminds you of important days in the Islamic calendar, explains why they matter, and suggests good deeds for each one.',
       path: '/project/barakah-days',
     }),
   component: BarakahDays,
