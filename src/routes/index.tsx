@@ -16,7 +16,7 @@ import { getSeoHead } from "#/lib/seo";
 export const Route = createFileRoute("/")({
   head: () =>
     getSeoHead({
-      title: "Ilham Wahabi | Software Engineer in Jakarta, Indonesia",
+      title: "Ilham Wahabi | Software Engineer",
       description:
         "I’m Ilham Wahabi, a frontend engineer based in Jakarta. I build web and mobile apps, write about software engineering and mentor junior engineers.",
       path: "/",
