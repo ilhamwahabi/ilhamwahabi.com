@@ -18,7 +18,7 @@ export const Route = createFileRoute("/")({
     getSeoHead({
       title: "Ilham Wahabi | Software Engineer",
       description:
-        "I’m Ilham Wahabi, a frontend engineer based in Jakarta. I build web and mobile apps, write about software engineering and mentor junior engineers.",
+        "I’m Ilham Wahabi, a software engineer who builds web and mobile apps. This is where I share my projects, talks, and thoughts on career, software engineering, and life.",
       path: "/",
     }),
   component: Index,
