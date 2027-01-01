@@ -16,11 +16,10 @@ import { getSeoHead } from "#/lib/seo";
 export const Route = createFileRoute("/")({
   head: () =>
     getSeoHead({
-      title: "",
+      title: "Ilham Wahabi | Software Engineer",
       description:
-        "Ilham Wahabi is a frontend engineer at Traveloka based in Jakarta, Indonesia.",
-      url: "",
-      keywords: "about,contact,tentang,hubungi,portfolio,frontend engineer",
+        "I’m Ilham Wahabi, a software engineer who builds web and mobile apps. This is where I share my projects, talks, and thoughts on career, software engineering, and life.",
+      path: "/",
     }),
   component: Index,
 });

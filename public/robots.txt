@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /ingest
+
+Sitemap: https://www.ilhamwahabi.com/sitemap.xml

@@ -18,6 +18,7 @@ import {
   FaXTwitter,
 } from "react-icons/fa6";
 
+import { blogLanguage } from "#/lib/seo";
 import appCss from "../styles.css?url";
 import nProgressStyles from "nprogress/nprogress.css?url";
 
@@ -347,6 +348,12 @@ function RootDocument({ children }: { children: ReactNode }) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const status = useRouterState({ select: (s) => s.status });
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const language = useRouterState({
+    select: (s) => {
+      const post = s.matches.find((match) => match.routeId === "/blog/$slug");
+      return post?.loaderData ? blogLanguage(post.loaderData.blog) : "en";
+    },
+  });
   const hash = useRouterState({ select: (s) => s.location.hash });
   const hashScrollIntoView = useRouterState({
     select: (s) => s.location.state.__hashScrollIntoViewOptions,
@@ -370,7 +377,7 @@ function RootDocument({ children }: { children: ReactNode }) {
   }, [status, hash, hashScrollIntoView]);
 
   return (
-    <html lang="en">
+    <html lang={language}>
       <head>
         <HeadContent />
       </head>

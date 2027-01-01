@@ -28,11 +28,6 @@ export const loadBlogPostData = createServerFn({ method: 'GET' })
     const blog = blogs.find((b) => b.slug === slug)
     if (!blog) return null
 
-    try {
-      const recordMap = await notion.getPage(blog.id)
-      return { blog, recordMap }
-    } catch (e) {
-      console.error('[notion] getPage failed', blog.id, e)
-      return null
-    }
+    const recordMap = await notion.getPage(blog.id)
+    return { blog, recordMap }
   })
