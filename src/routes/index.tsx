@@ -158,12 +158,13 @@ function SelectedWork() {
           posthog.capture("project_link_opened", { project_name: "Scenerator" })
         }
       >
-        <span
-          aria-hidden
-          className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#fbede2] font-[Georgia,serif] text-3xl font-bold text-[#be4419] sm:size-13"
-        >
-          S
-        </span>
+        <img
+          src="/projects/scenerator.svg"
+          alt=""
+          width={52}
+          height={52}
+          className="size-11 shrink-0 sm:size-13"
+        />
         <span>
           <span className="block font-semibold tracking-tight text-slate-950 transition group-hover:text-sky-700 sm:text-lg">
             Scenerator

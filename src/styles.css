@@ -47,6 +47,34 @@
 
   html {
     scroll-behavior: smooth;
+    /* Leave room for the sticky navigation when jumping to a heading. */
+    scroll-padding-top: 4rem;
+  }
+}
+
+/* Keep the header's layout height stable while its background expands. */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0 max(1.25rem, (100% - 60rem) / 2);
+  border: 1px solid rgb(255 255 255 / 80%);
+  border-radius: 2.5rem;
+  background: rgb(255 255 255 / 90%);
+  box-shadow: 0 10px 20px rgb(15 23 42 / 5%);
+  backdrop-filter: blur(20px);
+}
+
+.site-header[data-docked="true"]::before {
+  inset: 0 0 0.5rem;
+  border-radius: 0;
+  border-color: transparent transparent rgb(15 23 42 / 9%);
+  box-shadow: 0 2px 8px rgb(15 23 42 / 3%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-header::before {
+    transition: inset 200ms ease-out, border-radius 200ms ease-out,
+      border-color 200ms ease-out, box-shadow 200ms ease-out;
   }
 }
 
