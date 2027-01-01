@@ -5,17 +5,15 @@ import dayjs from "dayjs";
 import { FaRss } from "react-icons/fa6";
 import { LuSearch } from "react-icons/lu";
 import { loadBlogListData } from "#/lib/notion-server-fns";
-import { getSeoHead } from "#/lib/seo";
+import { BLOG_DESCRIPTION, getSeoHead } from "#/lib/seo";
 
 export const Route = createFileRoute("/blog/")({
-  head: () => ({
-    ...getSeoHead({
-      title: "Blog",
-      description: "Thought as a human 🧠",
-      url: "/blog",
-      keywords: "blog",
+  head: () =>
+    getSeoHead({
+      title: "Blog on Software Engineering and Career Growth",
+      description: BLOG_DESCRIPTION,
+      path: "/blog",
     }),
-  }),
   loader: () => loadBlogListData(),
   component: Blogs,
 });

@@ -5,7 +5,7 @@ import { NotionRenderer } from 'react-notion-x'
 import { Code } from 'react-notion-x/build/third-party/code'
 import { BlogShareButtons } from '#/components/blog-share-buttons'
 import { loadBlogPostData } from '#/lib/notion-server-fns'
-import { getSeoHead } from '#/lib/seo'
+import { blogPath, getSeoHead, SITE_URL } from '#/lib/seo'
 
 import 'prismjs/themes/prism-tomorrow.css'
 import 'react-notion-x/src/styles.css'
@@ -21,22 +21,12 @@ export const Route = createFileRoute('/blog/$slug')({
       return {}
     }
     const { blog } = loaderData
-    const keywords =
-      typeof blog.keywords === 'string'
-        ? blog.keywords
-        : Array.isArray(blog.keywords)
-          ? blog.keywords.join(',')
-          : ''
-
-    return {
-      ...getSeoHead({
-        title: blog.title,
-        description: blog.description,
-        url: `/blog/${blog.slug}`,
-        keywords,
-        image: blog.thumbnail?.[0]?.url,
-      }),
-    }
+    return getSeoHead({
+      title: blog.title,
+      description: blog.description,
+      path: blogPath(blog.slug),
+      article: blog,
+    })
   },
   component: BlogPost,
 })
@@ -44,7 +34,7 @@ export const Route = createFileRoute('/blog/$slug')({
 function BlogPost() {
   const { recordMap, blog } = Route.useLoaderData()
   const { title, slug } = blog
-  const shareUrl = `https://ilhamwahabi.com/blog/${slug}`
+  const shareUrl = SITE_URL + blogPath(slug)
 
   return (
     <main className="mx-auto max-w-3xl py-10 lg:py-16">

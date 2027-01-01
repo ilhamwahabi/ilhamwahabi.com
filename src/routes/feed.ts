@@ -1,34 +1,22 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { getBlogs, type Blog } from "#/models/blog";
+import { BLOG_DESCRIPTION, SITE_URL, blogPath } from "#/lib/seo";
+import { escapeXml } from "#/lib/xml";
 
-const SITE_URL = "https://ilhamwahabi.com";
 const SITE_TITLE = "Ilham Wahabi";
-const SITE_DESCRIPTION = "Thought as a human - Blog posts by Ilham Wahabi";
-
-function escapeXml(text: string): string {
-  return text
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&apos;");
-}
 
 function generateRssItem(blog: Blog): string {
-  const itemUrl = `${SITE_URL}/blog/${blog.slug}`;
-  const thumbnailUrl = blog.thumbnail?.[0]?.url;
+  const itemUrl = escapeXml(SITE_URL + blogPath(blog.slug));
+  // Keep existing identifiers stable so readers don't deliver old posts twice.
+  const guid = escapeXml(`https://ilhamwahabi.com/blog/${blog.slug}`);
 
   return `    <item>
       <title>${escapeXml(blog.title)}</title>
       <link>${itemUrl}</link>
-      <guid isPermaLink="true">${itemUrl}</guid>
+      <guid isPermaLink="false">${guid}</guid>
       <description>${escapeXml(blog.description)}</description>${
         blog.keywords.length > 0
           ? `\n      <category>${escapeXml(blog.keywords.join(", "))}</category>`
-          : ""
-      }${
-        thumbnailUrl
-          ? `\n      <enclosure url="${escapeXml(thumbnailUrl)}" type="image/jpeg" />`
           : ""
       }
     </item>`;
@@ -42,9 +30,8 @@ function generateRssFeed(blogs: Blog[]): string {
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>${escapeXml(SITE_TITLE)}</title>
-    <link>${SITE_URL}</link>
-    <description>${escapeXml(SITE_DESCRIPTION)}</description>
-    <language>en</language>
+    <link>${SITE_URL}/</link>
+    <description>${escapeXml(BLOG_DESCRIPTION)}</description>
     <lastBuildDate>${buildDate}</lastBuildDate>
     <atom:link href="${SITE_URL}/feed" rel="self" type="application/rss+xml"/>
 ${items}

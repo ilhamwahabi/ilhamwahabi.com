@@ -5,14 +5,13 @@ import { loadProjectListData } from '#/lib/notion-server-fns'
 import { getSeoHead } from '#/lib/seo'
 
 export const Route = createFileRoute('/project/')({
-  head: () => ({
-    ...getSeoHead({
-      title: 'Project',
-      description: 'Result of hard work 👨‍💻',
-      url: '/project',
-      keywords: 'proyek,project,portofolio',
+  head: () =>
+    getSeoHead({
+      title: 'Web and Mobile Projects',
+      description:
+        'Explore web and mobile apps built by Ilham Wahabi, including project descriptions, technologies and links to try them.',
+      path: '/project',
     }),
-  }),
   loader: () => loadProjectListData(),
   component: Projects,
 })

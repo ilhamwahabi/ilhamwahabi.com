@@ -3,15 +3,13 @@ import type { ReactNode } from 'react'
 import { getSeoHead } from '#/lib/seo'
 
 export const Route = createFileRoute('/project/barakah-days')({
-  head: () => ({
-    ...getSeoHead({
-      title: 'Barakah Days',
+  head: () =>
+    getSeoHead({
+      title: 'Barakah Days Support and Privacy Policy',
       description:
         'Barakah Days reminds you of the Islamic days and seasons when good deeds are multiplied. Support and privacy policy.',
-      url: '/project/barakah-days',
-      keywords: 'barakah days,islamic calendar,hijri,ramadan,app,privacy policy,support',
+      path: '/project/barakah-days',
     }),
-  }),
   component: BarakahDays,
 })
 
