@@ -81,8 +81,8 @@ const navLinks: NavLinkItem[] = [
   { key: "/", to: "/", label: "Home" },
   { key: "/#about", to: "/", hash: "about", label: "About" },
   { key: "/blog", to: "/blog", label: "Blog" },
-  { key: "/talk", to: "/talk", label: "Talk" },
-  { key: "/project", to: "/project", label: "Project" },
+  { key: "/talk", to: "/talk", label: "Talks" },
+  { key: "/project", to: "/project", label: "Projects" },
   { key: "/#contact", to: "/", hash: "contact", label: "Contact" },
 ];
 
@@ -392,8 +392,8 @@ function RootDocument({ children }: { children: ReactNode }) {
           >
             <div className="pointer-events-none fixed inset-0 z-0 bg-[radial-gradient(circle_at_18%_12%,rgba(14,165,233,0.18),transparent_28%),radial-gradient(circle_at_88%_18%,rgba(251,191,36,0.18),transparent_24%),linear-gradient(180deg,#fffaf3_0%,#f7f4ef_46%,#eef5f9_100%)]" />
             <header className="relative z-30 flex justify-center px-5 py-5 lg:py-8">
-              <div className="flex w-full max-w-3xl items-center justify-between gap-3 rounded-full border border-white/80 bg-white/75 px-4 py-3 shadow-lg shadow-slate-200/50 backdrop-blur-xl md:px-5">
-                <h1 className="text-center text-base font-semibold tracking-tight text-slate-950 lg:text-lg">
+              <div className="flex w-full max-w-[60rem] items-center justify-between gap-3 rounded-full border border-white/80 bg-white/75 px-4 py-3 shadow-lg shadow-slate-200/50 backdrop-blur-xl md:px-5">
+                <div className="text-center text-base font-semibold tracking-tight text-slate-950 lg:text-lg">
                   <Link
                     className="inline-flex items-center gap-2 whitespace-nowrap rounded-full px-2 py-1 transition hover:text-sky-700"
                     to="/"
@@ -402,11 +402,11 @@ function RootDocument({ children }: { children: ReactNode }) {
                     <img
                       src="/favicon.svg"
                       alt=""
-                      className="h-6 w-6 rounded-md"
+                      className="size-7 rounded-md"
                     />
                     Ilham Wahabi
                   </Link>
-                </h1>
+                </div>
                 <Navigation pathname={pathname} hash={hash} />
               </div>
             </header>
@@ -417,7 +417,7 @@ function RootDocument({ children }: { children: ReactNode }) {
               <footer className="mx-auto mt-10 flex w-full max-w-3xl flex-col items-center gap-8 border-t border-slate-200/80 py-10 lg:mt-16">
                 <nav
                   aria-label="Footer"
-                  className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 px-3 sm:gap-x-6 text-sm font-semibold text-slate-600"
+                  className="grid grid-cols-3 items-center gap-x-5 gap-y-3 text-center text-sm font-semibold text-slate-600 sm:flex sm:gap-x-6"
                 >
                   {navLinks.map((link) => (
                     <Link
@@ -459,6 +459,7 @@ function FooterSocialLinks() {
     <>
       <a
         target="_blank"
+        aria-label="GitHub"
         href="https://github.com/ilhamwahabi"
         rel="noreferrer"
         className="rounded-full bg-white/70 p-3 transition duration-300 hover:-translate-y-0.5 hover:bg-white hover:text-slate-950 hover:shadow-sm"
@@ -468,6 +469,7 @@ function FooterSocialLinks() {
       </a>
       <a
         target="_blank"
+        aria-label="X"
         href="https://x.com/ilhamwgx"
         rel="noreferrer"
         className="rounded-full bg-white/70 p-3 transition duration-300 hover:-translate-y-0.5 hover:bg-white hover:text-slate-950 hover:shadow-sm"
@@ -477,6 +479,7 @@ function FooterSocialLinks() {
       </a>
       <a
         target="_blank"
+        aria-label="TikTok"
         href="https://www.tiktok.com/@ilhamwgx"
         rel="noreferrer"
         className="rounded-full bg-white/70 p-3 transition duration-300 hover:-translate-y-0.5 hover:bg-white hover:text-slate-950 hover:shadow-sm"
@@ -486,6 +489,7 @@ function FooterSocialLinks() {
       </a>
       <a
         target="_blank"
+        aria-label="LinkedIn"
         href="https://www.linkedin.com/in/ilhamwahabi"
         rel="noreferrer"
         className="rounded-full bg-white/70 p-3 transition duration-300 hover:-translate-y-0.5 hover:bg-white hover:text-slate-950 hover:shadow-sm"
@@ -495,6 +499,7 @@ function FooterSocialLinks() {
       </a>
       <a
         target="_blank"
+        aria-label="Goodreads"
         href="https://www.goodreads.com/ilhamwahabi"
         rel="noreferrer"
         className="rounded-full bg-white/70 p-3 transition duration-300 hover:-translate-y-0.5 hover:bg-white hover:text-slate-950 hover:shadow-sm"

@@ -57,12 +57,12 @@ export function CompanyLogos() {
   return (
     <section
       aria-label="Companies I've worked at"
-      className="mx-auto mt-8 max-w-3xl lg:mt-10"
+      className="mx-auto mt-8"
     >
-      <p className="text-center text-xs font-semibold uppercase tracking-[0.28em] text-slate-500">
+      <p className="text-center text-xs font-semibold uppercase tracking-[0.19em] text-slate-600">
         Where I've worked
       </p>
-      <div className="group mt-5 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)] motion-reduce:[mask-image:none]">
+      <div className="group mt-4 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)] motion-reduce:[mask-image:none]">
         <div className="flex w-max animate-logo-marquee group-hover:[animation-play-state:paused] motion-reduce:w-full motion-reduce:animate-none">
           <LogoList />
           <div className="contents motion-reduce:hidden">

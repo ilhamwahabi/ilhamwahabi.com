@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -18 300 200" shape-rendering="crispEdges">
+  <title>A train passing Monas in Jakarta</title>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .train { animation: arrive 2.8s cubic-bezier(.22,.65,.32,1) both; }
+      .clouds { animation: drift 4s ease-out both; }
+    }
+    @keyframes arrive { from { transform: translateX(225px); } }
+    @keyframes drift { from { transform: translateX(12px); } }
+  </style>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#96d6fb"/>
+      <stop offset=".45" stop-color="#d9effe"/>
+      <stop offset=".75" stop-color="#ffe5b9"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#fff1a8"/>
+      <stop offset="1" stop-color="#ffebbe" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="windows" width="6" height="7" patternUnits="userSpaceOnUse">
+      <rect width="4" height="4" fill="#628eb4"/>
+    </pattern>
+    <pattern id="grille" width="4" height="4" patternUnits="userSpaceOnUse">
+      <path d="M0 0h3v2H0z" fill="#264467"/>
+    </pattern>
+    <g id="tree">
+      <path fill="#205965" d="M0 0v-11h3v-4h4v-6h5v-3h6v3h4v4h3v9h4V0z"/>
+      <path fill="#40867d" d="M0-10v-3h3v-4h4v-5h5v-3h7v3h3v3h-8v4H9v-2H6v5z"/>
+      <path fill="#81b993" d="M6-19v-4h4v-3h8v3h-6v2H9v2z"/>
+      <path fill="#173e53" d="M7 0v-6h6v-4h4v-6h4v4h4v3h3v3h3v6z"/>
+    </g>
+    <g id="cloud" fill="#fffef6">
+      <path d="M0 0h9v-3h7v-4h5v-4h10v3h5v5h12v2h6v2H0zM-7 4h29v1H-7zM32 4h7v1h-7z"/>
+    </g>
+    <g id="wagon">
+      <path fill="#153952" d="M0 0h65v19H0zM6 19h12v3H6zM49 19h12v3H49z"/>
+      <path fill="#f1f7f5" d="M1 0h63v17H1z"/>
+      <path fill="#92b4cf" d="M1-1h63v2H1zM6-3h13v2H6zM46-3h13v2H46z"/>
+      <path fill="#1565b1" d="M1 11h63v5H1z"/>
+      <path fill="#ffa441" d="M1 10h63v1H1z"/>
+      <path fill="#b5d8ea" d="M12 2h8v14h-8zM46 2h8v14h-8z"/>
+      <path fill="#173d60" d="M3 3h7v6H3zM13 3h2v6h-2zM17 3h2v6h-2zM22 3h10v6H22zM34 3h10v6H34zM47 3h2v6h-2zM51 3h2v6h-2zM56 3h6v6h-6z"/>
+      <path fill="#477792" d="M3 3h4L3 8zM23 3h6l-5 6h-2V5zM35 3h6l-5 6h-2V5zM56 3h4l-4 5z"/>
+    </g>
+  </defs>
+  <rect x="0" y="-18" width="300" height="200" fill="url(#sky)"/>
+  <circle cx="207" cy="61" r="65" fill="url(#glow)"/>
+  <circle cx="207" cy="61" r="26" fill="#ffb45e"/>
+  <path fill="#ffd078" d="M181 67h52v2h-52zM183 72h49v2h-49zM186 77h43v3h-43z"/>
+  <g class="clouds">
+    <use href="#cloud" x="125" y="12"/>
+    <use href="#cloud" x="251" y="9"/>
+    <use href="#cloud" x="69" y="44"/><use href="#cloud" x="223" y="44"/><use href="#cloud" x="167" y="84"/><use href="#cloud" x="26" y="74"/>
+  </g>
+  <path fill="#284867" d="M163 31h3v1h2v1h2v-2h3v-1h2v2h-3v2h-2v1h-2v-1h-2v-1h-3zM179 23h3v1h2v1h1v-2h3v1h-2v2h-3v-1h-2v-1h-2zM107 60h3v1h2v1h2v-2h3v1h-2v2h-4v-1h-2v-1h-2z"/>
+  <path fill="#b2cede" d="M0 140v-31h24v-9h15V87h14v9h6v14h10V80h4v-4h7v4h4v35h6V94h11v9h8V90h8v20h8v-5h20v-4h16V74h13v19h15v9h10v-5h26V63h17v29h11v-9h15V58h3v-5h9v5h3v48h17v34z"/>
+  <path fill="#83aecb" d="M43 139v-37h9v-6h9v43zM83 139V84h5v-7h9v7h4v55zM170 139V91h15v48zM208 139V81h8v-9h6v9h5v58zM241 139V62h4v-5h5v-8h1v8h5v5h3v77zM265 139V91h8v-5h17v53z"/>
+  <path fill="url(#windows)" d="M86 87h12v31H86zM172 93h10v25h-10zM211 84h12v36h-12zM244 65h12v55h-12zM269 95h18v18h-18z"/>
+  <!-- Monas -->
+  <path fill="#fd9a24" d="M135 46v-6h2v-5h2v-7h2v4h2v5h2v8l-4 3z"/>
+  <path fill="#ffce46" d="M135 43v-4h2v-4h2v-5h1v11h-2v4z"/>
+  <path fill="#eef4ee" d="M137 53h6l3 43h-12z"/>
+  <path fill="#7399b0" d="M141 53h3l3 43h-5zM129 46h22v4h-3v3h-16v-3h-3z"/>
+  <path fill="#f3f7f4" d="M129 46h21v2h-21zM118 94h43v3h-3v3h-6v3h-24v-3h-6v-3h-4z"/>
+  <path fill="#719db7" d="M122 99h37v2h-5v3h-28v-3h-4zM128 104h24v9h-24z"/>
+  <path d="M17 119h10v-5h19v5h15v-8h14v-4h9v5h15v-4h15v5h25v-3h17v5h37v-5h7v3h20v-5h14v3h20v-6h29v6h17v42H17z" fill="#498687"/>
+  <g stroke="#425d76" fill="none">
+    <path d="M69 85q46 21 107 9t124-2M44 106h256M70 99h230"/>
+    <path stroke-width="2" d="M71 136V84m-5 7h20v8m104 37V86m-5 6h21v7m77 37V80m-6 9h21v10"/>
+    <path d="M71 104l13-12m106 12l13-12m80 9l12-12"/>
+  </g>
+  <g transform="translate(104 114)">
+    <g class="train">
+      <path d="M49 -2l-9 -4 7 -3h7M143 -2l-9 -4 7 -3h7" stroke="#425d76" fill="none"/>
+      <use href="#wagon"/><use href="#wagon" x="65"/><use href="#wagon" x="130"/><use href="#wagon" x="195"/>
+      <path fill="#19426d" d="M0 0h-13v2h-3v4h-3v5h-2v6h3v2H0z"/>
+      <path fill="#f1f7f5" d="M1 0h-14v2h8v2h2v6h-16v2h-2v4H1z"/>
+      <path fill="#1c6cb1" d="M-21 12H2v4h-23z"/>
+      <path fill="#ffb452" d="M-19 10H1v1h-20zM-20 13h4v2h-4z"/>
+      <path fill="#718ca1" d="M-13 3h6l-7 6h-3z"/>
+    </g>
+  </g>
+  <!-- Viaduct and foliage -->
+  <rect y="136" width="300" height="46" fill="#31586b"/>
+  <path fill="#254460" d="M15 136h285v7H15zM62 142h14v40H62zM166 142h14v40h-14zM270 142h14v40h-14z"/>
+  <path fill="#748da0" d="M15 137h285v2H15zM55 143h25v4H55zM160 143h25v4h-25zM264 143h25v4h-25z"/>
+  <path fill="#447784" d="M0 182v-22h63v-8h16v5h9v-4h12v-6h19v9h18v-5h30v8h19v-7h21v-5h13v9h25v-5h17v5h38v26z"/>
+  <path fill="url(#grille)" d="M101 151h14v12h-14zM208 150h10v12h-10z"/>
+  <g>
+    <use href="#tree" x="-8" y="150"/>
+    <use href="#tree" x="15" y="146"/><use href="#tree" x="34" y="139"/><use href="#tree" x="48" y="151"/>
+    <use href="#tree" x="-5" y="167"/>
+    <use href="#tree" x="5" y="181"/>
+    <use href="#tree" x="23" y="166"/><use href="#tree" x="50" y="169"/>
+    <use href="#tree" x="72" y="176"/><use href="#tree" x="93" y="183"/>
+    <use href="#tree" x="118" y="176"/><use href="#tree" x="144" y="190"/>
+    <use href="#tree" x="172" y="181"/><use href="#tree" x="192" y="186"/>
+    <use href="#tree" x="214" y="174"/><use href="#tree" x="235" y="169"/>
+    <use href="#tree" x="257" y="162"/><use href="#tree" x="275" y="152"/>
+    <use href="#tree" x="243" y="187"/><use href="#tree" x="268" y="180"/>
+  </g>
+  <path fill="#173e53" d="M0 163h68v10h40v6h32v-6h12v8h48v-6h29v-13h23v-6h48v26H30z"/>
+</svg>
