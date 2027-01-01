@@ -7,7 +7,7 @@ import { getSeoHead } from '#/lib/seo'
 export const Route = createFileRoute('/talk/')({
   head: () =>
     getSeoHead({
-      title: 'Software Engineering Talks',
+      title: 'Talks',
       description:
         'Explore talks by Ilham Wahabi on frontend development, web performance and SEO, with slides and event details.',
       path: '/talk',
