@@ -2,7 +2,7 @@ import type { Blog } from '#/models/blog'
 
 export const SITE_URL = 'https://www.ilhamwahabi.com'
 export const BLOG_DESCRIPTION =
-  'I write in Indonesian and English about the software I build, the games I play, and the things I’m figuring out in life.'
+  'My thoughts on career, software engineering, and life.'
 
 const author = {
   '@type': 'Person',
