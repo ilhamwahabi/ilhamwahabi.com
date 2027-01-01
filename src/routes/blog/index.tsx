@@ -10,7 +10,7 @@ import { BLOG_DESCRIPTION, getSeoHead } from "#/lib/seo";
 export const Route = createFileRoute("/blog/")({
   head: () =>
     getSeoHead({
-      title: "Blog on Software Engineering and Career Growth",
+      title: "Blog",
       description: BLOG_DESCRIPTION,
       path: "/blog",
     }),
