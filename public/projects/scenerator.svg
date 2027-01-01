@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Scenerator">
+  <rect width="32" height="32" rx="7" fill="#e8521a"/>
+  <text
+    x="16"
+    y="22.25"
+    text-anchor="middle"
+    fill="#ffffff"
+    font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+    font-size="17"
+    font-weight="700"
+  >SC</text>
+</svg>
