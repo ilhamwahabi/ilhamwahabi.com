@@ -1,52 +1,66 @@
-<wizard-report>
-# PostHog post-wizard report
+# Analytics for ilhamwahabi.com
 
-The wizard has completed a deep integration of PostHog analytics into ilhamwahabi.com, a TanStack Start personal portfolio and blog. The integration adds client-side event tracking across all major user interactions, sets up `PostHogProvider` in the root layout, configures a Vite reverse proxy for PostHog ingestion, and stores credentials via environment variables.
+## Questions to answer in PostHog
 
-## Changes made
+Use the [website project](https://us.posthog.com/project/424645/web) and start
+with the first full day after deployment. The [existing dashboard](https://us.posthog.com/project/424645/dashboard/1586017)
+includes older contact events.
 
-| File | Change |
-|------|--------|
-| `package.json` | Added `@posthog/react` and `posthog-node` dependencies |
-| `.env` | Added `VITE_PUBLIC_POSTHOG_PROJECT_TOKEN` and `VITE_PUBLIC_POSTHOG_HOST` |
-| `vite.config.ts` | Added PostHog reverse proxy for `/ingest`, `/ingest/static`, `/ingest/array` |
-| `src/routes/__root.tsx` | Added `PostHogProvider` wrapping the app body; extracted footer social links into `FooterSocialLinks` component with click tracking |
-| `src/routes/index.tsx` | Added `home_cta_clicked` event on "About me" and "Read Blog" CTA buttons |
-| `src/routes/contact.tsx` | Added click events for email, LinkedIn, Twitter, and book-a-meeting links |
-| `src/routes/blog/index.tsx` | Added `blog_post_clicked`, `blog_language_filter_applied`, and `blog_topic_filter_applied` events |
-| `src/routes/talk/index.tsx` | Added `talk_slides_opened` event on talk slide links |
-| `src/routes/project/index.tsx` | Added `project_github_clicked` and `project_link_opened` events on project cards |
+- **Which pages lead to inquiries?** Build two same-session funnels starting
+  with `$pageview`, followed by `contact_email_clicked` or
+  `consultation_link_clicked`. Break down by session entry pathname or
+  referring domain. Add `contact_section_viewed` as an intermediate step
+  to see whether visitors reached the contact card.
+- **Which articles do people reach the end of?** Start with a `$pageview` on
+  the article URL and end with `blog_end_reached` for its slug. This includes
+  readers who arrive directly from search. A visitor can scroll past the text.
+- **Where do people discover projects?** Compare `project_link_opened` by
+  `project_name` and `location` (`selected_work` or `projects_page`).
+  Compare click rates against pageviews of the corresponding page.
+- **How many consultation requests get approved?** Count unique booking IDs
+  across `consultation_requested` and `consultation_confirmed` in a separate
+  funnel with enough time for host approval. A booking can reach both steps.
+  These counts cover the whole Cal.com event type, including other sources.
+  They do not establish a visitor-level conversion rate from website clicks.
 
-## Events tracked
+## Measurement details
 
-| Event | Description | File |
-|-------|-------------|------|
-| `blog_post_clicked` | User clicks on a blog post from the blog list page | `src/routes/blog/index.tsx` |
-| `blog_language_filter_applied` | User applies a language filter on the blog list (English or Indonesia) | `src/routes/blog/index.tsx` |
-| `blog_topic_filter_applied` | User applies a topic filter on the blog list | `src/routes/blog/index.tsx` |
-| `talk_slides_opened` | User opens a talk's slides from the talk list page | `src/routes/talk/index.tsx` |
-| `project_link_opened` | User opens the live link of a project from the project list page | `src/routes/project/index.tsx` |
-| `project_github_clicked` | User clicks the GitHub repository link of a project | `src/routes/project/index.tsx` |
-| `social_link_clicked` | User clicks a social media link in the footer (GitHub, LeetCode, Twitter, LinkedIn, Goodreads) | `src/routes/__root.tsx` |
-| `contact_email_clicked` | User clicks the email link on the contact page | `src/routes/contact.tsx` |
-| `contact_linkedin_clicked` | User clicks the LinkedIn link on the contact page | `src/routes/contact.tsx` |
-| `contact_twitter_clicked` | User clicks the Twitter link on the contact page | `src/routes/contact.tsx` |
-| `contact_meeting_booked` | User clicks the book a meeting link on the contact page | `src/routes/contact.tsx` |
-| `home_cta_clicked` | User clicks the About me or Read Blog CTA on the homepage | `src/routes/index.tsx` |
+Contact views and article ends fire when at least half the contact card or
+bottom share area is visible, once per mount or article change. Email clicks
+indicate intent. The site cannot verify that someone sent the message.
 
-## Next steps
+Historical `contact_meeting_booked` and `home_cta_clicked` with
+`cta=book_paid_1_1` recorded link clicks. Exclude them from confirmed booking
+counts. Avoid adding PostHog autocaptures to explicit click counts.
 
-We've built some insights and a dashboard for you to keep an eye on user behavior, based on the events we just instrumented:
+The browser uses PostHog's automatic pageviews and the Nitro `/ingest` proxy.
+Development capture is opted out by default. Other events include
+`home_cta_clicked`, `blog_post_clicked`, `blog_language_filter_applied`,
+`blog_topic_filter_applied`, `rss_feed_clicked`, `talk_slides_opened`,
+`project_github_clicked`, and `social_link_clicked`.
 
-- [Analytics basics dashboard](/dashboard/1586017)
-- [Content engagement over time](/insights/vwWx5qCt) — Blog posts clicked, talk slides opened, and project links opened per day
-- [Social link clicks by platform](/insights/o3L4rNNj) — Which social platforms visitors click most from the footer
-- [Contact page conversions](/insights/D2B8SHOt) — How visitors reach out — email, LinkedIn, Twitter, or booking a meeting
-- [Home CTA clicks](/insights/NO89x4Hz) — Which homepage CTA button visitors click — About me or Read Blog
-- [Blog filter usage](/insights/ZO4mIdDv) — How often visitors use language and topic filters on the blog list
+## Activate booking events
 
-### Agent skill
+1. Keep `VITE_PUBLIC_POSTHOG_PROJECT_TOKEN` and `VITE_PUBLIC_POSTHOG_HOST`
+   available at build time and in the server runtime. Set a random
+   `CAL_WEBHOOK_SECRET` on the server only and deploy.
+2. In [Cal.com webhooks](https://cal.com/help/webhooks), configure the
+   `ilham-wahabi/1-1` event type with the same secret. Use the default payload
+   and subscribe to Booking Requested and Booking Created at
+   `https://www.ilhamwahabi.com/api/cal-webhook`.
+3. Verify the next real request and approval in PostHog. Only a
+   `BOOKING_CREATED` event with status `ACCEPTED` counts as confirmation.
+   The endpoint ignores cancellations and reschedules. Confirmed counts
+   measure approvals, regardless of later cancellation or attendance.
+4. Check [booking source tags in Cal.com](https://cal.com/help/bookings/utm-tracking)
+   for `utm_source=ilhamwahabi.com`, `utm_medium=referral` and
+   `utm_campaign=consultation`.
 
-We've left an agent skill folder in your project. You can use this context for further agent development when using Claude Code. This will help ensure the model provides the most up-to-date approaches for integrating PostHog.
+The webhook verifies the signature over the raw body. It uses a hashed
+booking UID as the PostHog distinct ID and a stable event UUID for retries.
+It excludes names, emails, notes, and meeting links. No visitor ID is sent
+to Cal.com. Without the secret, the endpoint returns 503 and browser
+tracking remains independent.
 
-</wizard-report>
+Run `node --test tests/cal-webhook.test.mjs` with Node 22.18+ for local
+tests using mock ingestion.

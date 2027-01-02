@@ -12,6 +12,7 @@ import { CompanyLogos } from "#/components/company-logos";
 import { YEARS_OF_EXPERIENCE } from "#/const";
 import { featureFlags } from "#/lib/feature-flags";
 import { getSeoHead } from "#/lib/seo";
+import { useSectionView } from "#/lib/use-section-view";
 
 export const Route = createFileRoute("/")({
   head: () =>
@@ -155,7 +156,10 @@ function SelectedWork() {
         rel="noreferrer"
         className="group mt-2 flex items-center gap-3 py-5 sm:gap-5"
         onClick={() =>
-          posthog.capture("project_link_opened", { project_name: "Scenerator" })
+          posthog.capture("project_link_opened", {
+            project_name: "Scenerator",
+            location: "selected_work",
+          })
         }
       >
         <img
@@ -252,11 +256,15 @@ function AboutSection() {
 
 function ContactSection() {
   const posthog = usePostHog();
+  const contactRef = useSectionView<HTMLElement>("contact_section_viewed");
   const contactGroup =
     "mt-4 flex flex-col items-start gap-2 leading-7 text-slate-300";
 
   return (
-    <section className="rounded-[2rem] bg-gradient-to-br from-slate-950 to-slate-800 p-6 text-white shadow-lg shadow-slate-300/40 sm:p-8">
+    <section
+      ref={contactRef}
+      className="rounded-[2rem] bg-gradient-to-br from-slate-950 to-slate-800 p-6 text-white shadow-lg shadow-slate-300/40 sm:p-8"
+    >
       <h2 id="contact" className={`${heading} scroll-mt-8`}>
         <Link to="/" hash="contact">
           Get in touch
@@ -270,6 +278,9 @@ function ContactSection() {
         <a
           className="inline-flex items-center gap-2 py-2 font-semibold text-sky-300 hover:text-sky-100"
           href="mailto:hi@ilhamwahabi.com"
+          onClick={() =>
+            posthog.capture("contact_email_clicked", { location: "home_contact" })
+          }
         >
           <FiMail aria-hidden /> hi@ilhamwahabi.com
         </a>
@@ -280,11 +291,15 @@ function ContactSection() {
           products?
         </p>
         <a
-          href="https://cal.com/ilham-wahabi/1-1"
+          href="https://cal.com/ilham-wahabi/1-1?utm_source=ilhamwahabi.com&utm_medium=referral&utm_campaign=consultation"
           target="_blank"
           rel="noreferrer"
           className="py-2 font-semibold text-white underline underline-offset-4 hover:text-sky-300"
-          onClick={() => posthog.capture("contact_meeting_booked")}
+          onClick={() =>
+            posthog.capture("consultation_link_clicked", {
+              location: "home_contact",
+            })
+          }
         >
           Book a 1:1 consultation
         </a>

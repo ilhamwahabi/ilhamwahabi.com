@@ -6,6 +6,7 @@ import { Code } from 'react-notion-x/build/third-party/code'
 import { BlogShareButtons } from '#/components/blog-share-buttons'
 import { loadBlogPostData } from '#/lib/notion-server-fns'
 import { blogPath, getSeoHead, SITE_URL } from '#/lib/seo'
+import { useSectionView } from '#/lib/use-section-view'
 
 import 'prismjs/themes/prism-tomorrow.css'
 import 'react-notion-x/src/styles.css'
@@ -35,6 +36,7 @@ function BlogPost() {
   const { recordMap, blog } = Route.useLoaderData()
   const { title, slug } = blog
   const shareUrl = SITE_URL + blogPath(slug)
+  const endRef = useSectionView<HTMLDivElement>('blog_end_reached', slug)
 
   return (
     <main className="mx-auto max-w-3xl py-10 lg:py-16">
@@ -66,7 +68,7 @@ function BlogPost() {
             Code,
           }}
         />
-        <div className="mt-8 border-t border-slate-200/80 pt-8">
+        <div ref={endRef} className="mt-8 border-t border-slate-200/80 pt-8">
           <BlogShareButtons url={shareUrl} title={title} />
         </div>
       </div>

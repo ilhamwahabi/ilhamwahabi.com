@@ -77,6 +77,7 @@ function Projects() {
                   onClick={() =>
                     posthog.capture('project_link_opened', {
                       project_name: project.name,
+                      location: 'projects_page',
                     })
                   }
                 >
