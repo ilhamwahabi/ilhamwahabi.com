@@ -15,5 +15,6 @@ export default defineConfig({
       jsonp: path.join(root, "src/lib/jsonp-stub.ts"),
     },
   },
+  nitro: { scanDirs: ["server"] },
   plugins: [tailwindcss(), tanstackStart(), nitro(), viteReact()],
 });

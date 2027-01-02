@@ -13,11 +13,9 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as FeedRouteImport } from './routes/feed'
-import { Route as IngestRouteImport } from './routes/ingest'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
 import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
-import { Route as IngestSplatRouteImport } from './routes/ingest/$'
 import { Route as ProjectIndexRouteImport } from './routes/project/index'
 import { Route as ProjectBarakahDaysRouteImport } from './routes/project/barakah-days'
 import { Route as TalkIndexRouteImport } from './routes/talk/index'
@@ -42,11 +40,6 @@ const FeedRoute = FeedRouteImport.update({
   path: '/feed',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IngestRoute = IngestRouteImport.update({
-  id: '/ingest',
-  path: '/ingest',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
@@ -61,11 +54,6 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
   id: '/blog/$slug',
   path: '/blog/$slug',
   getParentRoute: () => rootRouteImport,
-} as any)
-const IngestSplatRoute = IngestSplatRouteImport.update({
-  id: '/$',
-  path: '/$',
-  getParentRoute: () => IngestRoute,
 } as any)
 const ProjectIndexRoute = ProjectIndexRouteImport.update({
   id: '/project/',
@@ -88,10 +76,8 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/feed': typeof FeedRoute
-  '/ingest': typeof IngestRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/blog/$slug': typeof BlogSlugRoute
-  '/ingest/$': typeof IngestSplatRoute
   '/project/barakah-days': typeof ProjectBarakahDaysRoute
   '/blog/': typeof BlogIndexRoute
   '/project/': typeof ProjectIndexRoute
@@ -102,10 +88,8 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/feed': typeof FeedRoute
-  '/ingest': typeof IngestRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/blog/$slug': typeof BlogSlugRoute
-  '/ingest/$': typeof IngestSplatRoute
   '/project/barakah-days': typeof ProjectBarakahDaysRoute
   '/blog': typeof BlogIndexRoute
   '/project': typeof ProjectIndexRoute
@@ -117,10 +101,8 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/contact': typeof ContactRoute
   '/feed': typeof FeedRoute
-  '/ingest': typeof IngestRouteWithChildren
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/blog/$slug': typeof BlogSlugRoute
-  '/ingest/$': typeof IngestSplatRoute
   '/project/barakah-days': typeof ProjectBarakahDaysRoute
   '/blog/': typeof BlogIndexRoute
   '/project/': typeof ProjectIndexRoute
@@ -133,10 +115,8 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact'
     | '/feed'
-    | '/ingest'
     | '/sitemap.xml'
     | '/blog/$slug'
-    | '/ingest/$'
     | '/project/barakah-days'
     | '/blog/'
     | '/project/'
@@ -147,10 +127,8 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact'
     | '/feed'
-    | '/ingest'
     | '/sitemap.xml'
     | '/blog/$slug'
-    | '/ingest/$'
     | '/project/barakah-days'
     | '/blog'
     | '/project'
@@ -161,10 +139,8 @@ export interface FileRouteTypes {
     | '/about'
     | '/contact'
     | '/feed'
-    | '/ingest'
     | '/sitemap.xml'
     | '/blog/$slug'
-    | '/ingest/$'
     | '/project/barakah-days'
     | '/blog/'
     | '/project/'
@@ -176,7 +152,6 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   ContactRoute: typeof ContactRoute
   FeedRoute: typeof FeedRoute
-  IngestRoute: typeof IngestRouteWithChildren
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   BlogSlugRoute: typeof BlogSlugRoute
   ProjectBarakahDaysRoute: typeof ProjectBarakahDaysRoute
@@ -215,13 +190,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FeedRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/ingest': {
-      id: '/ingest'
-      path: '/ingest'
-      fullPath: '/ingest'
-      preLoaderRoute: typeof IngestRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/sitemap.xml': {
       id: '/sitemap.xml'
       path: '/sitemap.xml'
@@ -242,13 +210,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/blog/$slug'
       preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof rootRouteImport
-    }
-    '/ingest/$': {
-      id: '/ingest/$'
-      path: '/$'
-      fullPath: '/ingest/$'
-      preLoaderRoute: typeof IngestSplatRouteImport
-      parentRoute: typeof IngestRoute
     }
     '/project/': {
       id: '/project/'
@@ -274,23 +235,11 @@ declare module '@tanstack/react-router' {
   }
 }
 
-interface IngestRouteChildren {
-  IngestSplatRoute: typeof IngestSplatRoute
-}
-
-const IngestRouteChildren: IngestRouteChildren = {
-  IngestSplatRoute: IngestSplatRoute,
-}
-
-const IngestRouteWithChildren =
-  IngestRoute._addFileChildren(IngestRouteChildren)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
   ContactRoute: ContactRoute,
   FeedRoute: FeedRoute,
-  IngestRoute: IngestRouteWithChildren,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   BlogSlugRoute: BlogSlugRoute,
   ProjectBarakahDaysRoute: ProjectBarakahDaysRoute,
